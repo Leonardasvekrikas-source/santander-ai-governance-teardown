@@ -1,0 +1,18 @@
+# The governance map (feeds README)
+
+Working thesis: Santander published roughly one tool per governance question. Confirm or
+break this as you go — if the map does not hold, that itself is a finding.
+
+| Question | Tool(s) | Confirmed? | Verdict |
+|---|---|---|---|
+| Fair / non-discriminatory | mutatis-mutandis, causal-perception-implementation | | |
+| Explainable | auto-bayesian | | |
+| Autonomy controlled (gates, hard limits) | mech-gov-framework | | |
+| Generative output on-policy | autoguardrails | | |
+| Holds up under stress | sota-stressed-datasets | | |
+| Plumbing / enablers | llm_bridge, gen-fraud-graph, linear-adapter-trainer, genetic-algorithm, ralph, ralph-vault-skill | | |
+
+## Open questions to answer by the end
+- How much of this is genuine engineering vs autoresearch-generated scaffolding?
+- Do the tools assume each other, or are they truly standalone?
+- Which single tool is actually production-worthy today?

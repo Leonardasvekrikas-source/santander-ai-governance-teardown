@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.uv/
+*.egg-info/
+
+# Env / secrets
+.env
+.env.*
+
+# Data & generated artifacts
+data/*
+!data/.gitkeep
+pipeline/outputs/*
+!pipeline/outputs/.gitkeep
+
+# Study-only vendored clones (NOT submodules — throwaway reading copies)
+vendor/_readonly/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

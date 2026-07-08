@@ -1,0 +1,18 @@
+[project]
+name = "santander-ai-governance-teardown"
+version = "0.1.0"
+description = "A critical teardown of Santander's open-source AI-governance stack, plus one end-to-end fraud-decision pipeline slice."
+requires-python = ">=3.11"
+dependencies = [
+    "lightgbm>=4.0",
+    "scikit-learn>=1.4",
+    "pandas>=2.0",
+    "numpy>=1.26",
+    "python-dotenv>=1.0",
+]
+
+[tool.uv]
+# Tooling env for THIS repo only. Each vendored repo gets its OWN env — see CLAUDE.md.
+
+[dependency-groups]
+dev = ["ruff>=0.5", "ipython>=8"]
