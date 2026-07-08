@@ -41,10 +41,12 @@ Code in [`pipeline/`](./pipeline). What worked and what broke: [`findings/`](./f
 make init      # set up tooling env (uv)
 make vendor    # add the INTEGRATED repos as submodules
 make readonly  # clone the STUDY-ONLY repos for the teardown
+make envs      # build ONE isolated venv per integrated repo (per-repo isolation)
 make pipeline  # run the one slice end to end
 ```
-LLM backend: set `LLM_API_KEY` (hosted) or `LLM_BASE_URL` (local Ollama) in `.env`.
-See `pipeline/config.py`.
+LLM backend (step 5 only): set `LLM_API_KEY` (hosted) or `LLM_BASE_URL` (local Ollama, e.g.
+`http://localhost:11434/v1`) + `LLM_MODEL` in `.env`. Real backend only — step 5 fails loudly
+without one; steps 1–4 run regardless. See `pipeline/config.py`.
 
 ## Attribution
 All vendored code is (c) Banco Santander, Apache-2.0, used unmodified as git submodules.

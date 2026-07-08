@@ -11,7 +11,6 @@ Never hardcode a key. .env is gitignored.
 """
 from __future__ import annotations
 import os
-import sys
 from pathlib import Path
 
 try:
