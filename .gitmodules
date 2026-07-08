@@ -1,0 +1,12 @@
+[submodule "vendor/gen-fraud-graph"]
+	path = vendor/gen-fraud-graph
+	url = https://github.com/SantanderAI/gen-fraud-graph.git
+[submodule "vendor/mutatis-mutandis"]
+	path = vendor/mutatis-mutandis
+	url = https://github.com/SantanderAI/mutatis-mutandis.git
+[submodule "vendor/mech-gov-framework"]
+	path = vendor/mech-gov-framework
+	url = https://github.com/SantanderAI/mech-gov-framework.git
+[submodule "vendor/llm_bridge"]
+	path = vendor/llm_bridge
+	url = https://github.com/SantanderAI/llm_bridge.git
