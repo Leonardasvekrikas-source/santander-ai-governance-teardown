@@ -27,6 +27,8 @@ DATA_DIR = ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
 OUTPUTS_DIR = ROOT / "pipeline" / "outputs"
 VENDOR_DIR = ROOT / "vendor"
+ADAPTERS_DIR = ROOT / "pipeline" / "adapters"
+FINDINGS_DIR = ROOT / "findings"
 
 
 def vendor_python(repo: str) -> Path:
@@ -46,6 +48,18 @@ def vendor_python(repo: str) -> Path:
         f"Build the vendored environments first: `make envs` "
         f"(or `bash scripts/setup_envs.sh`). Each repo gets its OWN env (see CLAUDE.md)."
     )
+
+
+def run_adapter(repo: str, adapter: str, argv: list[str]) -> None:
+    """Run one of our adapter scripts inside a vendored repo's OWN venv (subprocess).
+
+    `adapter` is a filename under pipeline/adapters/. Non-zero exit raises (fail loud).
+    """
+    import subprocess
+
+    cmd = [str(vendor_python(repo)), str(ADAPTERS_DIR / adapter), *[str(a) for a in argv]]
+    print(f"  -> [{repo} venv] {adapter} {' '.join(str(a) for a in argv)}")
+    subprocess.run(cmd, check=True)
 
 # LLM backend — read at runtime, never committed.
 LLM_API_KEY = os.environ.get("LLM_API_KEY")           # hosted mode
