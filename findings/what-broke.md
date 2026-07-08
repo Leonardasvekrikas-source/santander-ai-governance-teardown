@@ -152,3 +152,45 @@ _(entries below)_
 - **Bug, design gap, or half-baked/autoresearch smell?** Cosmetic doc/packaging inconsistency
   only. Note for balance: this repo is otherwise the cleanest of the four (zero-deps core is
   CI-enforced and verified; import purity confirmed; 33 tests / 91% cov). No real breakage.
+
+---
+
+## Piece 2 — integration friction (wiring the slice)
+
+### The tools do not compose — mech-gov's gate has no fairness input
+- **Expected:** a "governance" gate could act on the fairness result (e.g. escalate a decision
+  that a fairness audit flagged as discriminatory).
+- **What happened:** mech-gov's `evaluate_hard_gates`/`ambiguity_gate` (and even the full R2
+  regime) take only a `BankingCase` (risk/completeness/flags/amount). There is **no hook** for a
+  fairness signal. The fairness tool (mutatis) and the governance tool (mech-gov) share no
+  interface; each is a standalone stage.
+- **Root cause (your read):** these repos were released the same day as independent tools; there
+  was never a composition contract between them. The "one tool per governance question" map
+  holds, but the tools don't plug into each other.
+- **Worked around by:** our pipeline is the glue — step 3's fairness result is carried forward
+  by hand and surfaced in the step-5 report, not consumed by the gate. Documented, not hidden.
+- **Bug, design gap, or half-baked/autoresearch smell?** **Design gap at the suite level** (not
+  any one repo's bug): the governance "stack" is a set of disconnected tools, not a stack.
+
+### gen-fraud-graph reproducibility — fixed at the adapter, no vendored edit
+- **Expected (from earlier finding):** identical config → identical output.
+- **What happened:** our step-1 adapter seeds `random` + `numpy` in the SAME process before
+  calling `FraudGraphGenerator`, so the main-process fraud-ring + fake-embedding RNGs become
+  deterministic. Verified: `data/dataset.csv` is byte-identical across two runs.
+- **Worked around by:** adapter-level seeding (`pipeline/adapters/gen_fraud_graph_run.py`).
+  **Vendored code untouched** — the fix lives entirely in our glue, as planned.
+- **Bug, design gap, or half-baked/autoresearch smell?** Resolves the earlier design-gap finding
+  for our purposes; the upstream tool still ships without a seed knob.
+
+### llm_bridge report — minor ungrounded boilerplate (not a leak)
+- **Expected:** the report uses only the facts provided (system prompt forbids inventing).
+- **What happened:** `gpt-oss:20b` reproduced all case facts correctly (decision, gate K0_12,
+  risk 0.997, fairness 1/1002) but added procedural sentences not in the inputs — "the customer
+  is notified per standard decline procedures", "the transaction is logged".
+- **Root cause (your read):** normal LLM boilerplate; the prompt constrains *facts* but the
+  model fills in generic banking procedure. Harmless here, but it is ungrounded generation.
+- **Worked around by:** appending the verbatim facts block to every report so any drift is
+  auditable. Not suppressed.
+- **Bug, design gap, or half-baked/autoresearch smell?** Neither — expected LLM behaviour;
+  logged for honesty. This is exactly the kind of thing `autoguardrails` (studied-only) claims
+  to police; out of scope for this slice.
