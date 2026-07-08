@@ -1,40 +1,89 @@
 # Santander AI Governance Teardown
 
-> An honest look at Banco Santander's open-source AI-governance stack — what each tool
-> does, whether it works, and what happens when you actually wire a fraud decision through
-> it.
+> An honest look at Banco Santander's open-source AI-governance tooling — what each tool
+> does, whether it works, and what happens when you actually try to wire a fraud decision
+> through several of them at once.
 
-**Status:** in progress.
+**Status:** v1 shipped — 4 of the ~12 repos examined in depth, one end-to-end slice wired.
 
 ## Why
 Banks run AI that can deny a loan or freeze an account over suspected fraud. Governance is
 the layer that lets them do that responsibly and *prove* it (EU AI Act, fair-lending, GDPR
-explainability). Santander open-sourced roughly a dozen governance tools; nobody has
-stress-tested them together. This does.
+explainability). Santander open-sourced roughly a dozen governance tools. This project reads
+the core ones and wires a realistic fraud decision through four of them to see what it takes
+to make them work *together*.
 
 ## TL;DR of findings
-_(Fill last. One honest paragraph: what composes, what breaks, what is solid vs half-baked.)_
+**We expected a stack — one tool per governance question, composing into a pipeline. We found
+a drawer of tools, and no stack in it.** The four repos on the critical path are published
+together under one org, one per governance question, but they share no common schemas, no
+interfaces, and no integration layer. Concretely, the governance gate (`mech-gov-framework`)
+cannot take a fairness signal as input; the fairness tool and the gate never touch. The entire
+burden of making them interoperate falls on the adopter — and this repo's `pipeline/` *is* that
+evidence: four subprocess bridges across four isolated virtual environments, because the tools
+do not even share a dependency set. Nobody claims they compose (we checked the READMEs; "stack"
+was our word) — but publishing a *governance* portfolio and leaving integration entirely to the
+reader is itself the finding.
+
+Two supporting results from the slice, both sober:
+- **The most-starred repo ships trivially-separable synthetic fraud.** In `gen-fraud-graph`,
+  the fraud label is *exactly* `max_out_amount >= 500` (0 mismatches in 2,000 accounts) because
+  fraud edges are hardcoded to a constant amount. A one-line rule scores a perfect 1.0 and a
+  LightGBM model only ties it. The graph structure is real but redundant with respect to the
+  label; there is no config knob to make the data harder.
+- **A governance-tooling org shipped a data generator with no seed.** Governance means
+  auditability means reproducibility — yet we had to seed the global RNG from *outside* the tool
+  to get byte-identical output. The suite fails its own premise.
+
+Full numbers and caveats: [`findings/results.md`](./findings/results.md). Every point of
+friction: [`findings/what-broke.md`](./findings/what-broke.md).
 
 ## The governance map
-Santander published roughly one tool per governance question:
+Santander published roughly one tool per governance question. Verdicts below are for the four
+repos examined in depth (the pipeline's critical path); the rest are cloned but **not yet
+studied** — deliberately deferred (three are agent scaffolding, barely governance).
 
-| Question | Tool | Verdict (solid / rough / half-baked) |
+| Question | Tool | Verdict |
 |---|---|---|
-| Fair? | `mutatis-mutandis`, `causal-perception-implementation` | _tbd_ |
-| Explainable? | `auto-bayesian` | _tbd_ |
-| Controlled? | `mech-gov-framework` | _tbd_ |
-| On-policy LLM? | `autoguardrails` | _tbd_ |
-| Holds up? | `sota-stressed-datasets` | _tbd_ |
+| Fair / non-discriminatory? | `mutatis-mutandis` | **rough** — core single-attribute situation testing genuinely detects discrimination; `run_mul` (multidimensional) and `include_centers` both crash; green CI hides exactly those paths |
+| | `causal-perception-implementation` | _not yet studied_ |
+| Explainable? | `auto-bayesian` | _not yet studied_ |
+| Autonomy controlled? | `mech-gov-framework` | **rough** — genuinely solid deterministic hard-gate core; but the marquee "mechanical enforcement" is half-decorative (E3 commit-reveal is a no-op; CEFL/I6Q are form/verbosity heuristics); heavy spec-driven smell |
+| On-policy LLM? | `autoguardrails` | _not yet studied_ |
+| Holds up under stress? | `sota-stressed-datasets` | _not yet studied_ |
+| Plumbing / enablers | `gen-fraud-graph` | **solid** engineering — tested, multi-contributor; but the *data* is trivially separable and (as shipped) non-reproducible |
+| | `llm_bridge` | **solid** — the cleanest of the four; zero-deps core CI-enforced and verified, does exactly what it claims |
+| | `linear-adapter-trainer`, `genetic-algorithm`, `ralph`, `ralph-vault-skill` | _not yet studied (agent scaffolding)_ |
 
-Per-tool teardowns live in [`notes/`](./notes).
+Per-tool teardowns: [`notes/`](./notes).
 
 ## The pipeline slice
-One realistic fraud decision, end to end:
+One fraud decision, wired end to end. Each vendored tool runs in **its own venv** via a
+subprocess adapter (per-repo isolation — they were released the same day with unknown pins and
+must not share an environment); data crosses the boundaries as files.
 
-`gen-fraud-graph` (synthetic data) -> detector (LightGBM) -> `mutatis-mutandis` (fairness
-test) -> `mech-gov-framework` (governance gate) -> `llm_bridge` (governed report)
+`gen-fraud-graph` → detector (LightGBM) → `mutatis-mutandis` → `mech-gov-framework` → `llm_bridge`
 
-Code in [`pipeline/`](./pipeline). What worked and what broke: [`findings/`](./findings).
+What each stage actually established (stated precisely — see `findings/results.md` for why the
+weaker phrasings are the honest ones):
+
+1. **Data** — 2,000 accounts, 48 fraud; reproducible only because *we* seeded the generator.
+2. **Detector** — LightGBM ties a one-line amount rule at F1/AUC/MCC = 1.0. The task is trivial;
+   the model proves nothing here, and the generator's bundled `risk_score` carries no detectable
+   signal (AUC 0.44, 95% CI straddles 0.5).
+3. **Fairness** — **validated the tool, not our detector.** Situation testing cleanly separates a
+   known-fair decision oracle (1/1002 flagged) from a known-biased one (973/1002). There is no
+   real protected attribute in the data, so this is tool-validation against controls, not a
+   fairness audit of the detector.
+4. **Governance gate** — the hard gate **executes** and fires deterministically (K0_12 declines
+   all 48 fraud cases). On trivially-separable data this shows the gate runs, **not** that it
+   discriminates well on ambiguous cases — that remains untested.
+5. **Report** — a local LLM drafted a faithful, fact-grounded report for one declined case. This
+   is "the LLM behaved on one benign case," **not** a guardrail test: `autoguardrails`, the tool
+   that would enforce policy, is not wired in.
+
+Code: [`pipeline/`](./pipeline). The glue lives in [`pipeline/adapters/`](./pipeline/adapters) —
+its size and shape are part of the finding.
 
 ## Run it
 ```bash
@@ -48,10 +97,19 @@ LLM backend (step 5 only): set `LLM_API_KEY` (hosted) or `LLM_BASE_URL` (local O
 `http://localhost:11434/v1`) + `LLM_MODEL` in `.env`. Real backend only — step 5 fails loudly
 without one; steps 1–4 run regardless. See `pipeline/config.py`.
 
+## Scope & honesty
+- **Examined in depth:** the four pipeline repos above. **Not yet examined:** the other ~8
+  (studied-only clones under `vendor/_readonly/`). The structural finding stands on the four
+  most integration-relevant tools; it is a demonstrated pattern, not a proof about all twelve.
+- **Single seed (42), single run, one small synthetic dataset.** Multi-seed variance and a
+  second dataset are a deliberate later layer, not v1.
+- **Vendored code is unmodified.** Where a tool needed help to run (e.g. gen-fraud-graph's
+  missing seed), the fix lives in *our* glue, never in `vendor/`.
+
 ## Attribution
 All vendored code is (c) Banco Santander, Apache-2.0, used unmodified as git submodules.
-Datasets under CC BY 4.0. This repo studies and composes their work; it does not claim
-authorship of it. Source: https://github.com/SantanderAI
+Datasets under CC BY 4.0. This repo studies their work and attempts to wire it together; it does
+not claim authorship of it. Source: https://github.com/SantanderAI
 
 ## What this is not
 Not a platform, not a product, not a RAG bot, not an endorsement. A teardown.
