@@ -10,7 +10,7 @@ break this as you go — if the map does not hold, that itself is a finding.
 | Autonomy controlled (gates, hard limits) | mech-gov-framework | | |
 | Generative output on-policy | autoguardrails | | |
 | Holds up under stress | sota-stressed-datasets | | |
-| Plumbing / enablers | llm_bridge, gen-fraud-graph, linear-adapter-trainer, genetic-algorithm, ralph, ralph-vault-skill | | |
+| Plumbing / enablers | llm_bridge, gen-fraud-graph, linear-adapter-trainer, genetic-algorithm, ralph, ralph-vault-skill | gen-fraud-graph: yes (pure plumbing, addresses no governance Q directly) | gen-fraud-graph: **solid** (tested, multi-contributor; data is trivially separable + non-reproducible fraud/embeddings) |
 
 ## Open questions to answer by the end
 - How much of this is genuine engineering vs autoresearch-generated scaffolding?
