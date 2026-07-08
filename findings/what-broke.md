@@ -105,3 +105,38 @@ _(entries below)_
 - **Bug, design gap, or half-baked/autoresearch smell?** **Bug** — dependency/API drift in an
   untested branch. Note the pattern: the tool's 89% coverage / green CI hides exactly the two
   broken paths (this one + `run_mul`).
+
+### mech-gov-framework — documented test install (`.[dev]`) fails to even collect
+- **Expected:** README: "`pip install -e ".[dev]"` # tests" → `pytest` runs the suite.
+- **What happened:** collection aborts with `ModuleNotFoundError: No module named 'matplotlib'`.
+- **Error / evidence:** `tests/conftest.py:6` hard-imports `matplotlib` (to set the Agg
+  backend) for *all* tests, but `matplotlib` lives only in the `[viz]` extra, not `[dev]`.
+  `.github/workflows/ci.yml:66` installs `.[dev,viz]` for the test job — so CI is green while
+  the documented user command is not.
+- **Root cause (your read):** dependency mis-declaration — either matplotlib belongs in
+  `[dev]`, or conftest should import it lazily / only for `test_figures.py`.
+- **Worked around by:** installing `.[dev,viz]`; suite then passes (192 passed, 95% cov).
+  **Did not edit vendored code.**
+- **Bug, design gap, or half-baked/autoresearch smell?** Minor packaging **bug** + doc
+  inconsistency. Not a product crash, but "runs as documented" fails for a fresh user.
+
+### mech-gov-framework — E3 commit-reveal "entropy" primitive is decorative (claims != does)
+- **Expected:** per its docstring, E3 "prevents seed-conditioning attacks where the LLM
+  manipulates entropy" via a commit → generate(seeded) → reveal(verify) protocol.
+- **What happened:** it is a no-op dressed as a security control.
+- **Error / evidence:** (1) `e3_reveal` recomputes `sha256(commit.nonce)` and compares to
+  `commit.nonce_hash`, which was set to `sha256(commit.nonce)` — same nonce held in the same
+  object in the same process, so `verified` is **True by construction** and cannot fail.
+  (2) The committed `selection_seed` is **read nowhere** (grep across `src/`), and `commit.nonce`
+  is used only to compute the hash and to store `entropy_nonce` in metadata — it is **never
+  passed to `generate_cefl_candidates`**, so it does not seed generation. The mechanism has
+  zero causal effect on the decision. Confirmed by code read + grep.
+- **Root cause (your read):** commit-reveal is a protocol between mutually distrusting parties
+  separated in time; here there is one process, no adversary, and the "revealed" value is the
+  same in-memory value. Cargo-culted cryptography.
+- **Worked around by:** n/a — nothing crashes. Flagged because "it ran / verified=True" is
+  meaningless here (CLAUDE.md: check it does the thing it claims, not just exits 0). For the
+  pipeline we'll use the deterministic hard gates and skip the E3/CEFL/I6Q layer.
+- **Bug, design gap, or half-baked/autoresearch smell?** **Half-baked / spec-driven smell.**
+  Combined with 25 verbatim "the design spec §X" comments and numbered `Bug N fix` markers,
+  this looks like ceremony generated to match a spec rather than a control earned by a threat.

@@ -7,7 +7,7 @@ break this as you go — if the map does not hold, that itself is a finding.
 |---|---|---|---|
 | Fair / non-discriminatory | mutatis-mutandis, causal-perception-implementation | mutatis-mutandis: yes (individual discrimination testing) | mutatis-mutandis: **rough** (core single-attr ST works & detects discrimination; `run_mul` multidimensional path + `include_centers` cfST both crash; green CI hides them) |
 | Explainable | auto-bayesian | | |
-| Autonomy controlled (gates, hard limits) | mech-gov-framework | | |
+| Autonomy controlled (gates, hard limits) | mech-gov-framework | yes (governs LLM decisions via mechanical gates) | **rough** (deterministic hard-gate/ambiguity core is genuinely solid & LLM-free; but E3 commit-reveal is decorative no-op, CEFL/I6Q are form/verbosity heuristics; 25 "design spec" refs → spec-driven/agent-assisted smell) |
 | Generative output on-policy | autoguardrails | | |
 | Holds up under stress | sota-stressed-datasets | | |
 | Plumbing / enablers | llm_bridge, gen-fraud-graph, linear-adapter-trainer, genetic-algorithm, ralph, ralph-vault-skill | gen-fraud-graph: yes (pure plumbing, addresses no governance Q directly) | gen-fraud-graph: **solid** (tested, multi-contributor; data is trivially separable + non-reproducible fraud/embeddings) |
