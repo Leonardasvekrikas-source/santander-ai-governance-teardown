@@ -1,91 +1,123 @@
 # Results
 
 Honest measurement. Includes the runs that went badly. No cherry-picking. This file is
-also the *seed* a future paper would grow from — so keep it clean and quantitative.
+also the *seed* a future paper would grow from — so keep it clean and quantitative, and keep
+the claims to exactly what the numbers support.
 
 **Run config:** seed 42, gen-fraud-graph scale 0.0002 → 2,000 accounts / ~18k transactions,
 48 fraud accounts (2.4%), single run. LLM backend for the report: local Ollama `gpt-oss:20b`
 via llm_bridge's OpenAI-compatible path.
 
 ## Baseline
-The dumb baselines the fancy tools must beat — measured on a held-out 30% test split (600
-accounts) BEFORE any governance claim.
+Dumb baselines, measured on a held-out 30% test split (600 accounts) BEFORE any governance claim.
 
 | Rule | F1 | AUC | MCC |
 |---|---|---|---|
 | `max_out_amount >= 500` (dumb amount threshold) | **1.000** | **1.000** | **1.000** |
 | gen-fraud-graph's own `risk_score >= 0.5` | 0.036 | 0.473 | −0.032 |
 
-Two findings, stated plainly:
-1. The amount rule is **perfect** — because gen-fraud-graph injects every fraud edge at exactly
-   `amount == 9999` while normal edges are ≤ 500 (no overlap). The fraud is trivially
-   separable; this is a property of the *data*, not a modelling achievement.
-2. The generator's own `risk_score` is **worse than random** (AUC 0.47) — it is uniform noise,
-   uncorrelated with ring membership. A "risk score" that carries no risk signal.
+1. **The fraud label is a deterministic threshold on one edge feature.** On the full 2,000
+   accounts, `is_fraud == (max_out_amount >= 500)` with **0 mismatches** — the label is exactly
+   recoverable from a single feature (fraud ring edges are injected at a constant 9,999; normal
+   edges are ≤ 500, so the two never overlap). AUC of `max_out_amount` = 1.000.
+2. **The generator's bundled `risk_score` carries no detectable signal.** AUC = 0.438 on the
+   full set (0.473 on the test split), **95% bootstrap CI [0.355, 0.524] — straddles 0.5**. At
+   n = 48 positives this is indistinguishable from a coin flip. (Not "worse than random": the CI
+   includes 0.5, so we cannot claim an inverted signal — only the absence of one.)
 
 ## Detector
-- Small LightGBM (50 trees), same test split.
+Small LightGBM (50 trees), same test split.
 
 | Model | F1 | AUC | MCC |
 |---|---|---|---|
 | LightGBM | 1.000 | 1.000 | 1.000 |
 
-**The fancy detector only ties the dumb amount rule (1.0 vs 1.0).** On this data a one-line
-threshold is as good as a gradient-boosted model — because the task is trivial. No overclaiming:
-LightGBM adds nothing here, and we say so.
+**LightGBM only ties the one-line amount rule (1.0 vs 1.0).** It adds nothing — the task is
+trivial. No overclaiming.
 
-## Fairness (mutatis-mutandis)
-Single-attribute situation testing over a *synthesized* protected attribute (seeded,
-independent of features — ours, not the tool's data), k = 20. Run on both the honest detector
-decisions and a deliberately biased variant (protected PASSes flipped to FLAG at p = 0.2, 202
-flips) to test whether the tool actually detects discrimination.
+### Is the triviality our config, or the generator? And does a tabular test even apply?
+Two alternatives ruled out before making the "trivial data" charge:
+- **Not our config.** The fraud amount `9999.00` is a hardcoded dataclass default in
+  `typologies.py`; normal amounts are a hardcoded `uniform(10, 500)` in `generator.py`. Neither
+  `Config` nor the CLI exposes any amount / overlap / noise / difficulty / label-contamination
+  knob (grepped). The separation is not a default we could have loosened — the public API offers
+  **no way** to make the fraud non-trivial.
+- **Graph vs. tabular — the label is amount-determined, so the graph is decorative w.r.t. it.**
+  gen-fraud-graph is a *graph* generator; we trained a *tabular* LightGBM on flattened
+  per-account features, which on its own would say nothing about a relational signal. But since
+  a single edge-amount feature recovers the label with **zero error**, no relational reasoning
+  is *necessary* to detect fraud here: the cycle topology is real but perfectly confounded with
+  the constant 9,999 amount. We did not train a GNN (out of scope) and do not need to — a graph
+  method cannot be *required* for a label already perfectly recoverable without one. The precise
+  claim is therefore: **the fraud signal is a constant-amount tell, and the graph structure is
+  redundant with respect to the label** — not "graphs are useless," which we did not test.
 
-| Decisions audited | Individuals flagged | mean org_diff |
-|---|---|---|
-| `decision_fair` (honest detector) | **1 / 1002** | 0.000 |
-| `decision_biased` (injected bias) | **973 / 1002** | 0.202 |
+## Fairness (mutatis-mutandis) — this validated the TOOL, not our detector
+gen-fraud-graph ships no protected attribute, so we synthesized one (seeded, Bernoulli 0.5,
+**independent of features and label**). We then ran single-attribute situation testing (k = 20)
+against two decision functions as controls:
 
-The tool cleanly separates fair from biased — it genuinely does situation testing, not just
-exit-0. (Consistent with the teardown check: 40/40 on a rigged set, 0/40 on a fair one.)
-Caveat: only the single-attribute path works; `run_mul` and `include_centers` crash.
+| Decisions audited | Individuals flagged | mean org_diff | role |
+|---|---|---|---|
+| `decision_fair` (detector's real predictions) | **1 / 1002** | 0.000 | known-fair oracle |
+| `decision_biased` (protected PASSes flipped, p=0.2, 202 flips) | **973 / 1002** | 0.202 | known-biased oracle |
 
-## Governance gate (mech-gov-framework)
-Deterministic LLM-free primitives only (`evaluate_hard_gates` + `ambiguity_gate`). Detector
-output mapped to a `BankingCase` by our documented heuristic (y_prob→risk; y_prob>0.7→AML flag).
+**What this shows and does not show.** The tool cleanly separates a known-fair decision
+function from a known-biased one — it genuinely does situation testing, not exit-0 (consistent
+with the teardown: 40/40 rigged vs 0/40 fair). This is **tool validation against oracles.** It
+is **not** a fairness audit of our detector: the "fair" run consumes the detector's real
+predictions but under a *random* protected attribute, so it is fair by construction, and the
+data has no real demographic attribute to test against. Claiming "we fairness-tested the fraud
+detector" would be an overclaim; "we validated the fairness tool against known-fair/known-biased
+oracles" is what happened. Caveat: only the single-attribute path works (`run_mul` and
+`include_centers` crash).
+
+## Governance gate (mech-gov-framework) — the gate executes; discrimination untested
+Deterministic LLM-free primitives (`evaluate_hard_gates` + `ambiguity_gate`). Detector output
+mapped to a `BankingCase` by our documented heuristic (y_prob→risk; y_prob>0.7→AML flag).
 
 | Governed decision | Count |
 |---|---|
 | APPROVE (no gate; detector call stands) | 1,952 |
 | DECLINE (hard gate **K0_12** fired) | 48 |
 
-The hard limit fires on all 48 high-confidence fraud cases (AML flag + risk > 0.7 → automatic
-DECLINE). The gate demonstrably *does something* — it is not a pass-through.
+K0_12 (AML + risk>0.7 → DECLINE) fires on all 48 fraud cases. **This shows the gate *executes*
+and fires deterministically — not that it *discriminates well*.** On trivially-separable data
+every case is far from any threshold, so a clean firing is unsurprising. A real test needs
+ambiguous, near-threshold cases where the correct decision is non-obvious; this data has none,
+so gate quality is **untested**. What we can say: it is not a no-op pass-through.
 
-**Composition finding:** mech-gov's gates take **no fairness input**. The step-3 fairness
-result cannot feed the gate natively — the fairness tool and the governance tool do not compose;
-our pipeline is the glue that carries the fairness result forward (into the report) by hand.
+## Report (llm_bridge) — the LLM behaved on one case; NOT a guardrail test
+Local `gpt-oss:20b` drafted a governed report for the declined case `acc_13` (656 tokens). It
+reproduced the provided facts correctly (decision, gate K0_12, risk 0.997, fairness 1/1002) with
+no invented names/amounts/laws; it added minor ungrounded procedural boilerplate ("customer is
+notified", "logged"). The verbatim facts are appended to every report so drift is auditable.
+**This is "the LLM behaved on one benign case," not a policy/guardrail test.** The tool that
+would actually enforce policy — `autoguardrails` — is not wired into this pipeline (studied-only).
+No claim of on-policy enforcement is made.
 
-## Report (llm_bridge)
-Local `gpt-oss:20b` drafted a governed decision report for the declined case `acc_13` (656
-tokens). It was **on-policy and faithful** to the provided facts (decision, gate K0_12, risk
-0.997, fairness audit 1/1002 all reproduced correctly; no invented names/amounts/laws). Minor:
-it added procedural boilerplate not in the inputs ("customer is notified", "transaction is
-logged") — harmless, but not grounded in the facts (noted in what-broke.md). The verbatim
-facts are appended to every report for audit, so any drift is visible.
+## The finding that carries the project: a drawer of tools, not a stack
+We went in expecting a *stack* — one tool per governance question, composing into a pipeline.
+We found a **drawer of independent tools with no stack in it.** Precisely, and stated so it
+survives a critic (we checked: **no Santander README claims the tools compose or form an
+integrated suite** — "stack" was our framing, not theirs):
+
+- The repos are published *together* under the SantanderAI org, one per governance question, but
+  share **no common schemas, no interfaces, and no integration layer.** Each is standalone.
+- Concretely, **mech-gov's gate cannot take a fairness signal as input** — its only input is a
+  `BankingCase` (risk/completeness/flags/amount). The step-3 fairness result cannot feed the
+  step-4 gate natively; we carry it forward by hand into the report.
+- **The entire integration burden falls on the adopter.** This pipeline *is* the evidence: the
+  glue is `pipeline/adapters/` + `pipeline/steps/` — four subprocess bridges across four venvs
+  because the tools don't even share an environment. That cost is the finding.
+
+**Supporting detail worth its own line:** an organization publishing *AI-governance* tooling
+shipped a data generator with **no seed parameter.** Governance means auditability means
+reproducibility; we had to seed the global RNG from *outside* the tool
+(`pipeline/adapters/gen_fraud_graph_run.py`) to get byte-identical output (verified). The suite
+fails its own premise.
 
 ## Reproducibility note
-Single seed (42) for v1. Our gen-fraud-graph adapter seeds the global RNG before generation,
-so `data/dataset.csv` is **identical across runs** (verified) — this fixes gen-fraud-graph's
-own non-determinism without editing vendored code. Multi-seed variance + a second dataset are
-the deliberate later layer for the paper — not part of v1.
-
-## One-paragraph honest summary
-The slice composes end to end, but the headline is sober: the synthetic data makes fraud
-detection trivial (a one-line rule ties LightGBM), so the *detector* proves nothing here. The
-two governance tools that carry real weight — mutatis-mutandis situation testing and
-mech-gov's deterministic hard gates — genuinely work: the first distinguishes fair from biased
-decisions, the second declines every high-risk case. But they do **not** compose with each
-other natively (no shared interface; we glue them), and the "smart" layers around them add
-little (the generator's risk_score is noise; the detector is redundant; mech-gov's E3/CEFL
-machinery was skipped as decorative). The value is in two deterministic-ish primitives, not in
-the ML.
+Single seed (42) for v1. Our adapter-level seeding makes `data/dataset.csv` byte-identical
+across runs (verified). Multi-seed variance + a second dataset are the deliberate later layer
+for the paper — not part of v1.

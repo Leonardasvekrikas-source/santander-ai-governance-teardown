@@ -157,20 +157,22 @@ _(entries below)_
 
 ## Piece 2 — integration friction (wiring the slice)
 
-### The tools do not compose — mech-gov's gate has no fairness input
-- **Expected:** a "governance" gate could act on the fairness result (e.g. escalate a decision
-  that a fairness audit flagged as discriminatory).
-- **What happened:** mech-gov's `evaluate_hard_gates`/`ambiguity_gate` (and even the full R2
+### Published together, not integrated — mech-gov's gate has no fairness input
+- **Note on framing (checked):** no Santander README claims these tools compose or form an
+  integrated suite/stack — grepped all repo READMEs; every "suite/stack/pipeline/compose" hit is
+  intra-repo. So the critique is NOT "they broke a promised integration" (a strawman); it is that
+  they are *published together* under the org, one per governance question, yet ship with no
+  shared schemas/interfaces/integration layer.
+- **Concrete instance:** mech-gov's `evaluate_hard_gates`/`ambiguity_gate` (and the full R2
   regime) take only a `BankingCase` (risk/completeness/flags/amount). There is **no hook** for a
-  fairness signal. The fairness tool (mutatis) and the governance tool (mech-gov) share no
-  interface; each is a standalone stage.
-- **Root cause (your read):** these repos were released the same day as independent tools; there
-  was never a composition contract between them. The "one tool per governance question" map
-  holds, but the tools don't plug into each other.
-- **Worked around by:** our pipeline is the glue — step 3's fairness result is carried forward
-  by hand and surfaced in the step-5 report, not consumed by the gate. Documented, not hidden.
-- **Bug, design gap, or half-baked/autoresearch smell?** **Design gap at the suite level** (not
-  any one repo's bug): the governance "stack" is a set of disconnected tools, not a stack.
+  fairness signal. The step-3 fairness result cannot feed the step-4 gate natively.
+- **Worked around by:** our pipeline is the glue — the fairness result is carried forward by hand
+  into the step-5 report, not consumed by the gate. The glue itself is the evidence: four
+  subprocess adapters across four venvs (`pipeline/adapters/`) because the tools don't even share
+  an environment. Documented, not hidden.
+- **Bug, design gap, or half-baked/autoresearch smell?** **Suite-level design gap** (not any one
+  repo's bug): the integration burden falls entirely on the adopter. This is the project's
+  headline finding — a drawer of tools, not a stack.
 
 ### gen-fraud-graph reproducibility — fixed at the adapter, no vendored edit
 - **Expected (from earlier finding):** identical config → identical output.
