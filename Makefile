@@ -1,6 +1,6 @@
 ORG := https://github.com/SantanderAI
 
-.PHONY: init vendor readonly pipeline lint clean
+.PHONY: init vendor readonly envs pipeline lint clean
 
 init:
 	uv sync
@@ -10,6 +10,9 @@ vendor:
 
 readonly:
 	bash scripts/clone_readonly.sh
+
+envs:
+	bash scripts/setup_envs.sh
 
 pipeline:
 	uv run python -m pipeline.run

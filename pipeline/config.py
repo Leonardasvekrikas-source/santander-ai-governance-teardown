@@ -11,6 +11,7 @@ Never hardcode a key. .env is gitignored.
 """
 from __future__ import annotations
 import os
+import sys
 from pathlib import Path
 
 try:
@@ -23,7 +24,28 @@ SEED = 42  # fix everything to this; multi-seed variance is a later (paper) laye
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
+RAW_DIR = DATA_DIR / "raw"
 OUTPUTS_DIR = ROOT / "pipeline" / "outputs"
+VENDOR_DIR = ROOT / "vendor"
+
+
+def vendor_python(repo: str) -> Path:
+    """Return the interpreter of a vendored repo's OWN venv.
+
+    Per-repo isolation (CLAUDE.md): each vendored tool is invoked in its own venv via
+    subprocess, never installed into this shared env. Fails LOUDLY if the venv is missing
+    so a fresh clone points the user at the setup step instead of silently half-running.
+    """
+    venv = VENDOR_DIR / repo / ".venv"
+    candidates = [venv / "Scripts" / "python.exe", venv / "bin" / "python"]
+    for py in candidates:
+        if py.exists():
+            return py
+    raise RuntimeError(
+        f"No venv for vendored repo '{repo}' at {venv}. "
+        f"Build the vendored environments first: `make envs` "
+        f"(or `bash scripts/setup_envs.sh`). Each repo gets its OWN env (see CLAUDE.md)."
+    )
 
 # LLM backend — read at runtime, never committed.
 LLM_API_KEY = os.environ.get("LLM_API_KEY")           # hosted mode
