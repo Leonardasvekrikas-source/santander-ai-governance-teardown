@@ -70,3 +70,38 @@ _(entries below)_
   ran is not it works", "No overclaiming").
 - **Bug, design gap, or half-baked/autoresearch smell?** Design/realism limitation. The
   "benchmarking … GNN" framing in the README is oversold relative to what the data supports.
+
+### mutatis-mutandis — `run_mul` (multidimensional discrimination testing) crashes
+- **Expected:** `run_mul(...)` audits several sensitive attributes at once — the paper's
+  headline feature ("From Single to *Multidimensional* Discrimination", JAIR 2025, cited in
+  the README).
+- **What happened:** raises `KeyError` immediately.
+- **Error / evidence:** `situation_testing.py:118` — `self.df[[sensitive_att]]` where
+  `sensitive_att` is a *list* (`["Gender","Race"]`); `[[...]]` makes pandas treat the inner
+  list as a single tuple column key → `KeyError: "None of [Index([('Gender','Race')]...`.
+  Reproduced on pandas 3.0.3. Separately, line 133 has a `return` *inside* the `for a in
+  range(len(sensitive_att))` loop, so even if line 118 were fixed it would process only the
+  first attribute. Coverage report confirms lines 118-133 are never executed by the tests.
+- **Root cause (your read):** never-run code path. `[[sensitive_att]]` should be
+  `[sensitive_att]` (a list already), and the `return` is mis-indented (should be after the
+  loop). Two independent bugs stacked in one method.
+- **Worked around by:** not using `run_mul`. For the pipeline we only need single-attribute
+  standard ST, which works. **Did not edit vendored code.**
+- **Bug, design gap, or half-baked/autoresearch smell?** **Bug** (two of them), in an
+  untested method. Not an autoresearch smell — it's genuine research code, but the secondary
+  entry point was clearly never exercised.
+
+### mutatis-mutandis — cfST `include_centers=True` uses removed `DataFrame.append`
+- **Expected:** counterfactual situation testing with `include_centers=True` runs.
+- **What happened:** `AttributeError: 'DataFrame' object has no attribute 'append'`.
+- **Error / evidence:** `situation_testing.py:185` calls `temp_tst_search.append(...)`.
+  `DataFrame.append` was **removed in pandas 2.0**; `pyproject` requires `pandas>=2.0`
+  (installed 3.0.3), so this path cannot run as shipped. Reproduced. Lines 184-193 are
+  uncovered by the test suite.
+- **Root cause (your read):** code written against pandas < 2.0, never updated for the
+  dependency floor the package itself declares. Should be `pd.concat([...])`.
+- **Worked around by:** using cfST *without* `include_centers` (the default), which works.
+  **Did not edit vendored code.**
+- **Bug, design gap, or half-baked/autoresearch smell?** **Bug** — dependency/API drift in an
+  untested branch. Note the pattern: the tool's 89% coverage / green CI hides exactly the two
+  broken paths (this one + `run_mul`).

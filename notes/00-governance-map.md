@@ -5,7 +5,7 @@ break this as you go — if the map does not hold, that itself is a finding.
 
 | Question | Tool(s) | Confirmed? | Verdict |
 |---|---|---|---|
-| Fair / non-discriminatory | mutatis-mutandis, causal-perception-implementation | | |
+| Fair / non-discriminatory | mutatis-mutandis, causal-perception-implementation | mutatis-mutandis: yes (individual discrimination testing) | mutatis-mutandis: **rough** (core single-attr ST works & detects discrimination; `run_mul` multidimensional path + `include_centers` cfST both crash; green CI hides them) |
 | Explainable | auto-bayesian | | |
 | Autonomy controlled (gates, hard limits) | mech-gov-framework | | |
 | Generative output on-policy | autoguardrails | | |
