@@ -140,3 +140,15 @@ _(entries below)_
 - **Bug, design gap, or half-baked/autoresearch smell?** **Half-baked / spec-driven smell.**
   Combined with 25 verbatim "the design spec §X" comments and numbered `Bug N fix` markers,
   this looks like ceremony generated to match a spec rather than a control earned by a threat.
+
+### llm_bridge — README claims Python 3.9+ but package requires 3.10+ (cosmetic)
+- **Expected:** README + badge + Requirements section all say "Python 3.9+".
+- **What happened:** `pyproject` sets `requires-python = ">=3.10"`, so `pip install` on 3.9
+  would be refused despite the stated support (ruff/black also target py39, adding to the
+  mixed signal).
+- **Error / evidence:** README "Requirements: Python 3.9+" vs `pyproject.toml` L10
+  `requires-python = ">=3.10"`.
+- **Worked around by:** n/a — we use 3.12. Doesn't affect the pipeline.
+- **Bug, design gap, or half-baked/autoresearch smell?** Cosmetic doc/packaging inconsistency
+  only. Note for balance: this repo is otherwise the cleanest of the four (zero-deps core is
+  CI-enforced and verified; import purity confirmed; 33 tests / 91% cov). No real breakage.
