@@ -70,6 +70,11 @@ _(entries below)_
   ran is not it works", "No overclaiming").
 - **Bug, design gap, or half-baked/autoresearch smell?** Design/realism limitation. The
   "benchmarking … GNN" framing in the README is oversold relative to what the data supports.
+- **Recalibrated after reading their README — accessed 2026-07-09:** the precise
+  characterization is *solid engineering with a self-defeating default* — the rings are
+  genuinely relational (4–7 hops, verified real), but the hardcoded constant amount makes that
+  structure unnecessary for detection, defeating the README's own GNN/AML-benchmarking use
+  case. Critique unchanged; wording now exact.
 
 ### mutatis-mutandis — `run_mul` (multidimensional discrimination testing) crashes
 - **Expected:** `run_mul(...)` audits several sensitive attributes at once — the paper's

@@ -57,7 +57,8 @@ Notes (own venv, uv, Python 3.12):
   generator and verify tests. 98% coverage is earned, not decorative.
 - Clean module separation, typed dataclass config, docstrings, a maintained CHANGELOG that
   honestly documents the two bugfixes, and full OSS hygiene (Apache-2.0 + NOTICE, CONTRIBUTING,
-  SECURITY, CODEOWNERS, CI matrix, CodeQL, dep-scan, dependabot).
+  SECURITY, CODEOWNERS, CI matrix, CodeQL, codecov, OpenSSF Scorecard, dep-scan, dependabot —
+  badge set per their README, accessed 2026-07-09).
 - Honest README: explicitly says the PyPI badge is pre-provisioned and `pip install` will
   fail until published. That's a corrected doc (PR #15), not overclaiming.
 
@@ -68,11 +69,13 @@ Two real weaknesses — both about *data realism / reproducibility*, not code qu
    two are **perfectly separable by amount alone** (max normal < min fraud). A one-line
    `amount > 500` rule scores 100% precision/recall. Descriptions are also drawn from
    disjoint fixed vocabularies (normal vs "suspicious"), so text is a second giveaway. And
-   account `risk_score` is uniform random noise, uncorrelated with ring membership. So a
-   dataset sold for "benchmarking graph-based fraud detection / GNNs" is, at the edge-feature
-   level, a toy: no feature overlap, no label noise, no ambiguity. The *graph topology*
-   (cycles) is the only part that requires a graph method to find — but you'd never need one
-   given the amount tell. **For our pipeline this is a feature to exploit and a caveat to
+   account `risk_score` is uniform random noise, uncorrelated with ring membership. So the
+   default is **self-defeating**: the generator injects genuinely relational structure —
+   4–7-hop cyclic laundering rings, real and independently verified — then stamps every ring
+   edge with a constant amount that makes that structure unnecessary for detection (no feature
+   overlap, no label noise, no ambiguity). The *graph topology* is the only part that would
+   require a graph method to find — but you'd never need one given the amount tell, which
+   defeats the README's own GNN/AML-benchmarking use case. **For our pipeline this is a feature to exploit and a caveat to
    report, not a blocker**: it gives the detector a clean, known-easy target, which is fine
    for a plumbing demo as long as we *say* the task is trivial and don't claim the detector
    is impressive.
@@ -100,7 +103,11 @@ tool gives no knob for that. For OSL-Pay-style reporting it's only useful as syn
 load/test data, never as a stand-in for real transaction distributions.
 
 ## Verdict
-**solid** — real, tested, multi-contributor engineering with clean OSS hygiene; runs and
-does what the code claims. The caveats are about *dataset realism* (fraud is perfectly
-separable → "benchmarking" is oversold) and *reproducibility* (no seed for fraud/embeddings),
-both of which we can work around and must report honestly downstream.
+**solid engineering with a self-defeating default** — real, tested, multi-contributor work
+with clean OSS hygiene (CI, codecov, CodeQL, OpenSSF Scorecard; parallel workers; resume
+support; an honest PyPI-not-yet-live disclosure); runs and does what the code claims. The two
+caveats stand unchanged and are about the *data*, not the code: (1) the injected relational
+structure — genuinely real 4–7-hop rings — is made unnecessary for detection by its own
+hardcoded amounts, defeating the stated GNN/AML-benchmarking use case; (2) fraud rings and
+embeddings are non-reproducible as shipped (no seed). Both worked around in our glue and
+reported honestly downstream.

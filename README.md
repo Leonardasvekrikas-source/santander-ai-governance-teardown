@@ -64,7 +64,7 @@ three are agent scaffolding, barely governance).
 | Autonomy controlled? | `mech-gov-framework` | **rough** — genuinely solid deterministic hard-gate core; but the marquee "mechanical enforcement" is half-decorative (E3 commit-reveal is a no-op; CEFL/I6Q are form/verbosity heuristics); heavy spec-driven smell |
 | On-policy LLM? | `autoguardrails` | _outside v1 scope_ |
 | Holds up under stress? | `sota-stressed-datasets` | _outside v1 scope_ |
-| Plumbing / enablers | `gen-fraud-graph` | **solid** engineering — tested, multi-contributor; but the *data* is trivially separable and (as shipped) non-reproducible |
+| Plumbing / enablers | `gen-fraud-graph` | **solid engineering, self-defeating default** — tested, multi-contributor, CI/codecov/CodeQL/Scorecard, resume support, honest PyPI-status note; but the injected relational structure (real 4–7-hop rings) is made unnecessary for detection by its own hardcoded amounts, and fraud/embeddings are (as shipped) non-reproducible |
 | | `llm_bridge` | **solid** — the cleanest of the four; zero-deps core CI-enforced and verified, does exactly what it claims |
 | | `linear-adapter-trainer`, `genetic-algorithm`, `ralph`, `ralph-vault-skill` | _outside v1 scope (agent scaffolding)_ |
 
