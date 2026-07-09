@@ -1,6 +1,7 @@
 """The pipeline slice: one fraud decision, end to end.
 
-Linear. Five steps. NOT a DAG (see CLAUDE.md). Each step is deliberately thin — the point
+Linear. Five steps. NOT a DAG (a deliberate rule — see README, Methodology). Each step is
+deliberately thin — the point
 is to see where Santander's governance tools compose and where they break, and to LOG the
 breakage (findings/what-broke.md) rather than paper over it.
 """

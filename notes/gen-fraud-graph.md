@@ -82,7 +82,7 @@ Two real weaknesses — both about *data realism / reproducibility*, not code qu
    for a plumbing demo as long as we *say* the task is trivial and don't claim the detector
    is impressive.
 
-2. **Not reproducible — no seed, and CLAUDE.md's "seeds fixed" bar is not met by this tool.**
+2. **Not reproducible — no seed; the project's "seeds fixed" bar (README, Methodology) is not met by this tool.**
    `Config` has no seed parameter. Worker chunks self-seed `random` by `start_id`/`start_tx_id`,
    so **accounts and the normal-transaction graph are incidentally reproducible**. But the
    fraud-ring generator (`typologies.py`) runs in the main process and **never seeds**, and

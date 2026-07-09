@@ -7,7 +7,7 @@ CONTRACT
   in:  dataset path from step 1
   out: (trained_model, preds_dataframe)
 
-RIGOR (CLAUDE.md)
+RIGOR (see README, Methodology)
   - BASELINE FIRST: two dumb rules (transaction amount; the generator's own risk_score) before
     any LightGBM claim. Metrics on a held-out test split: F1 / AUC / MCC.
   - Honest expectation: because gen-fraud-graph's fraud is trivially separable (amount==9999),

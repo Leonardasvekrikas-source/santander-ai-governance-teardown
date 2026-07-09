@@ -2,7 +2,7 @@
 
 LLM backend is intentionally pluggable. Two supported modes:
   1. Hosted API   -> set LLM_API_KEY in .env (pay-as-you-go).
-                     NOTE: a Claude Max subscription powers the apps, not necessarily the
+                     NOTE: a consumer chat-app subscription does not necessarily cover the
                      programmatic API. Confirm before assuming it is free.
   2. Local model  -> set LLM_BASE_URL=http://localhost:11434/v1 (Ollama, OpenAI-compatible),
                      if llm_bridge supports a custom base URL.
@@ -33,7 +33,7 @@ FINDINGS_DIR = ROOT / "findings"
 def vendor_python(repo: str) -> Path:
     """Return the interpreter of a vendored repo's OWN venv.
 
-    Per-repo isolation (CLAUDE.md): each vendored tool is invoked in its own venv via
+    Per-repo isolation (see README, Methodology): each vendored tool is invoked in its own venv via
     subprocess, never installed into this shared env. Fails LOUDLY if the venv is missing
     so a fresh clone points the user at the setup step instead of silently half-running.
     """
@@ -45,7 +45,7 @@ def vendor_python(repo: str) -> Path:
     raise RuntimeError(
         f"No venv for vendored repo '{repo}' at {venv}. "
         f"Build the vendored environments first: `make envs` "
-        f"(or `bash scripts/setup_envs.sh`). Each repo gets its OWN env (see CLAUDE.md)."
+        f"(or `bash scripts/setup_envs.sh`). Each repo gets its OWN env (see README, Methodology)."
     )
 
 
@@ -67,9 +67,9 @@ LLM_MODEL = os.environ.get("LLM_MODEL", "set-me")     # depends on the chosen ba
 
 
 def require_llm_backend() -> None:
-    """Fail loudly (per CLAUDE.md) if no backend is configured before the report step."""
+    """Fail loudly (project rule: no silent half-states) if no backend is configured."""
     if not LLM_API_KEY and not LLM_BASE_URL:
         raise RuntimeError(
             "No LLM backend configured. Set LLM_API_KEY (hosted) or LLM_BASE_URL (local "
-            "Ollama) in .env. The Claude subscription does not cover programmatic calls."
+            "Ollama) in .env. A chat-app subscription does not cover programmatic API calls."
         )

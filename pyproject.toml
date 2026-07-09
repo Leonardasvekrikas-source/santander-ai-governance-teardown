@@ -12,7 +12,7 @@ dependencies = [
 ]
 
 [tool.uv]
-# Tooling env for THIS repo only. Each vendored repo gets its OWN env — see CLAUDE.md.
+# Tooling env for THIS repo only. Each vendored repo gets its OWN env — see README, Methodology.
 
 [dependency-groups]
 dev = ["ruff>=0.5", "ipython>=8"]

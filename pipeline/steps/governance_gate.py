@@ -11,7 +11,7 @@ CONTRACT
   in:  preds dataframe, fairness report
   out: {"decisions_csv": path, "counts": {...}, "gates_fired": {...}}
 
-RIGOR (CLAUDE.md)
+RIGOR (see README, Methodology)
   - Prove a hard limit actually fires — assert >=1 gate triggered, else surface loudly.
 """
 from __future__ import annotations
@@ -40,8 +40,8 @@ def run(preds, fairness):
     if not gates:
         raise RuntimeError(
             "No hard/ambiguity gate fired on any case — the governance gate passed everything "
-            "through, so it did nothing. That contradicts the slice's goal (CLAUDE.md: prove a "
-            "hard limit fires). Check the detector->BankingCase mapping in the adapter."
+            "through, so it did nothing. That contradicts the slice's goal (prove a hard "
+            "limit actually fires). Check the detector->BankingCase mapping in the adapter."
         )
 
     print(f"[step4] governed decisions: {dict(decisions)} | gates fired: {dict(gates)}")

@@ -67,14 +67,14 @@ Minor nits (not bugs):
 ## Would it slot into a real pipeline (e.g. my OSL Pay reporting work)?
 **Yes — cleanly, and it's the right choice for our slice's report step.** Zero required deps
 means no dependency conflict with the rest of the pipeline. Two natural ways in, both matching
-CLAUDE.md's "bring your own LLM backend (`LLM_API_KEY` or local Ollama)" note:
+the project's "bring your own LLM backend (`LLM_API_KEY` or local Ollama)" rule:
 - `create_llm({"provider": "openai", "base_url": <ollama or gateway>, "model": …})` for a
   local Ollama / hosted OpenAI-compatible endpoint, or
 - `create_llm({"provider": "callable", "callable": my_fn})` to wrap any backend we already
   have.
-It needs **its own** backend + key/endpoint (a Claude *subscription* does not cover
-programmatic calls — per CLAUDE.md), but there's no Anthropic adapter shipped, so we'd reach
-Claude via the `openai`-compatible path or a `callable` wrapper. For OSL-Pay reporting this is
+It needs **its own** backend + key/endpoint (a consumer chat-app *subscription* does not cover
+programmatic API calls — a project ground rule), and providers without a shipped adapter are
+reached via the `openai`-compatible path or a `callable` wrapper. For OSL-Pay reporting this is
 genuinely reusable as a provider-neutral seam.
 
 ## Verdict

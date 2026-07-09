@@ -58,7 +58,7 @@ def run():
     if accounts.empty or tx_normal.empty:
         raise RuntimeError(
             f"gen-fraud-graph produced no usable data under {raw}. Not fabricating a "
-            f"fallback (CLAUDE.md). Check the generator output."
+            f"fallback (fail loud — see README, Methodology). Check the generator output."
         )
 
     # A real detector sees ALL transactions, including the suspicious ones — aggregate both.

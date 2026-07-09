@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build ONE isolated venv per integrated vendored repo (CLAUDE.md: per-repo isolation —
+# Build ONE isolated venv per integrated vendored repo (per-repo isolation, README Methodology —
 # they were released the same day with unknown pins and must not share an env).
 # Idempotent: re-running just re-syncs each venv. Requires `uv` on PATH.
 set -euo pipefail

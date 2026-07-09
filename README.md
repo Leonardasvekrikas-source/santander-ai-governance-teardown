@@ -118,6 +118,25 @@ LLM backend (step 5 only): set `LLM_API_KEY` (hosted) or `LLM_BASE_URL` (local O
 `http://localhost:11434/v1`) + `LLM_MODEL` in `.env`. Real backend only — step 5 fails loudly
 without one; steps 1–4 run regardless. See `pipeline/config.py`.
 
+## Methodology
+The working rules we held every session of this project to — they explain the shape of
+everything above:
+- **Every claim traces to a committed artifact.** If a number appears in a doc, a script or
+  logged output in this repo backs it (`scripts/`, [`findings/`](./findings)). Where an
+  earlier draft asserted a number without an artifact, that gap was itself logged, then closed.
+- **Failures are findings.** When a tool broke, it went into
+  [`findings/what-broke.md`](./findings/what-broke.md) *before* any workaround — "here is
+  where it broke" is a primary output of a teardown, not something to patch over.
+- **Vendored code is never modified.** Every fix lives in our glue
+  ([`pipeline/adapters/`](./pipeline/adapters)); `vendor/` stays byte-identical to upstream.
+- **Baseline first.** No comparative claim without a dumb baseline measured before it.
+- **Reproducible or loudly broken.** One declared seed (42, `pipeline/config.py`); a fresh
+  clone either runs or fails with a clear message — no silent half-states, no fabricated
+  fallbacks.
+- **Deliberately boring plumbing.** The pipeline is a linear script, not a DAG framework, and
+  every vendored repo runs in its own isolated venv — the tools were released the same day
+  with unknown pins, so: one repo per bubble.
+
 ## Scope & honesty
 - **Examined in depth:** the four pipeline repos above. **Not yet examined:** the other ~8
   (studied-only clones under `vendor/_readonly/`). The structural finding stands on the four

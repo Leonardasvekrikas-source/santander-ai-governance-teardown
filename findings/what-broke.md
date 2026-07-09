@@ -36,8 +36,8 @@ _(entries below)_
 
 ### gen-fraud-graph — reproducibility: fraud rings and embeddings are non-deterministic
 - **Expected:** identical config → identical output, so a specific fraud decision is
-  reproducible (CLAUDE.md: "Seeds fixed in config.py", "Reproducible: a fresh clone either
-  runs, or fails loudly").
+  reproducible (project rules — README, Methodology: seeds fixed in config.py; a fresh clone
+  either runs, or fails loudly).
 - **What happened:** ran `--scale 0.0001 --provider fake --workers 1` twice, identical args.
   Accounts identical; normal-transaction graph identical; **fraud_cases.csv differs** (which
   accounts/depths per ring) and **embedding columns differ** every run.
@@ -66,8 +66,8 @@ _(entries below)_
 - **Root cause (your read):** synthetic generator uses constant/sentinel values for the fraud
   signal. Fine for a smoke test, misleading as a "benchmark".
 - **Worked around by:** n/a — nothing broke. Flagged so the downstream detector's near-perfect
-  score is reported as *the data being trivial*, not the detector being good (CLAUDE.md: "It
-  ran is not it works", "No overclaiming").
+  score is reported as *the data being trivial*, not the detector being good (project rules:
+  "it ran" is not "it works"; no overclaiming).
 - **Bug, design gap, or half-baked/autoresearch smell?** Design/realism limitation. The
   "benchmarking … GNN" framing in the README is oversold relative to what the data supports.
 - **Recalibrated after reading their README — accessed 2026-07-09:** the precise
@@ -140,7 +140,7 @@ _(entries below)_
   separated in time; here there is one process, no adversary, and the "revealed" value is the
   same in-memory value. Cargo-culted cryptography.
 - **Worked around by:** n/a — nothing crashes. Flagged because "it ran / verified=True" is
-  meaningless here (CLAUDE.md: check it does the thing it claims, not just exits 0). For the
+  meaningless here (project rule: check it does the thing it claims, not just exits 0). For the
   pipeline we'll use the deterministic hard gates and skip the E3/CEFL/I6Q layer.
 - **Bug, design gap, or half-baked/autoresearch smell?** **Half-baked / spec-driven smell.**
   Combined with 25 verbatim "the design spec §X" comments and numbered `Bug N fix` markers,
