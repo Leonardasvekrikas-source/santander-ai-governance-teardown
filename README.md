@@ -40,20 +40,21 @@ friction: [`findings/what-broke.md`](./findings/what-broke.md).
 
 ## The governance map
 Santander published roughly one tool per governance question. Verdicts below are for the four
-repos examined in depth (the pipeline's critical path); the rest are cloned but **not yet
-studied** — deliberately deferred (three are agent scaffolding, barely governance).
+repos examined in depth (the pipeline's critical path); the rest are cloned but **outside v1
+scope** — deliberately deferred, not an oversight (see [Scope & honesty](#scope--honesty);
+three are agent scaffolding, barely governance).
 
 | Question | Tool | Verdict |
 |---|---|---|
 | Fair / non-discriminatory? | `mutatis-mutandis` | **rough** — core single-attribute situation testing genuinely detects discrimination; `run_mul` (multidimensional) and `include_centers` both crash; green CI hides exactly those paths |
-| | `causal-perception-implementation` | _not yet studied_ |
-| Explainable? | `auto-bayesian` | _not yet studied_ |
+| | `causal-perception-implementation` | _outside v1 scope_ |
+| Explainable? | `auto-bayesian` | _outside v1 scope_ |
 | Autonomy controlled? | `mech-gov-framework` | **rough** — genuinely solid deterministic hard-gate core; but the marquee "mechanical enforcement" is half-decorative (E3 commit-reveal is a no-op; CEFL/I6Q are form/verbosity heuristics); heavy spec-driven smell |
-| On-policy LLM? | `autoguardrails` | _not yet studied_ |
-| Holds up under stress? | `sota-stressed-datasets` | _not yet studied_ |
+| On-policy LLM? | `autoguardrails` | _outside v1 scope_ |
+| Holds up under stress? | `sota-stressed-datasets` | _outside v1 scope_ |
 | Plumbing / enablers | `gen-fraud-graph` | **solid** engineering — tested, multi-contributor; but the *data* is trivially separable and (as shipped) non-reproducible |
 | | `llm_bridge` | **solid** — the cleanest of the four; zero-deps core CI-enforced and verified, does exactly what it claims |
-| | `linear-adapter-trainer`, `genetic-algorithm`, `ralph`, `ralph-vault-skill` | _not yet studied (agent scaffolding)_ |
+| | `linear-adapter-trainer`, `genetic-algorithm`, `ralph`, `ralph-vault-skill` | _outside v1 scope (agent scaffolding)_ |
 
 Per-tool teardowns: [`notes/`](./notes).
 
@@ -93,6 +94,10 @@ make readonly  # clone the STUDY-ONLY repos for the teardown
 make envs      # build ONE isolated venv per integrated repo (per-repo isolation)
 make pipeline  # run the one slice end to end
 ```
+**Fresh clone:** use `git clone --recursive <url>` (or run
+`git submodule update --init --recursive` after a plain clone) — the integrated repos are git
+submodules under `vendor/` and otherwise arrive empty.
+
 LLM backend (step 5 only): set `LLM_API_KEY` (hosted) or `LLM_BASE_URL` (local Ollama, e.g.
 `http://localhost:11434/v1`) + `LLM_MODEL` in `.env`. Real backend only — step 5 fails loudly
 without one; steps 1–4 run regardless. See `pipeline/config.py`.
