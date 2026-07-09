@@ -34,6 +34,13 @@ The consequence, measured on generated output:
   [`issue-hardcoded-difficulty.md`](./issue-hardcoded-difficulty.md); no Config/CLI knob
   changes it. First observed at
   [`findings/what-broke.md` L59–L72](../findings/what-broke.md).
+- **The description field is a second, disclosed channel with the same effect.** The README
+  says fraud rings carry "suspicious transaction descriptions" (disclosed by design, not a
+  hidden flaw); measured on seed-42 output, the two hardcoded vocabularies never overlap —
+  10 unique normal vs 8 unique fraud description values, **overlap = 0** — so text alone also
+  separates the classes ([`findings/results.md`](../findings/results.md), "Description
+  channel"). It reinforces the same point: default output is not benchmark-grade without
+  customization.
 
 ## Why it matters — by the README's own use cases
 The README positions the generator for "training and benchmarking graph-based fraud detection

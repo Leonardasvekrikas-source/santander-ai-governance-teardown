@@ -56,6 +56,18 @@ Two alternatives ruled out before making the "trivial data" charge:
   claim is therefore: **the fraud signal is a constant-amount tell, and the graph structure is
   redundant with respect to the label** — not "graphs are useless," which we did not test.
 
+### Description channel — a second disclosed channel, same conclusion
+gen-fraud-graph's README discloses that fraud rings carry "suspicious transaction
+descriptions" (https://github.com/SantanderAI/gen-fraud-graph, accessed 2026-07-09), so this
+is **disclosed-by-design behavior, not a hidden flaw**. Measured on the seed-42 raw output
+(18,000 normal edges, 48 fraud edges): the `description` column partitions **perfectly** by
+class — 10 unique normal values, 8 unique fraud values, **overlap = 0**. Source: two disjoint
+hardcoded vocabularies (`NORMAL_DESCRIPTIONS`, `generator.py:25`, sampled at `:191`;
+`SUSPICIOUS_DESCRIPTIONS`, `typologies.py:20`, sampled at `:118`). Consequence: even with the
+amount tell removed, a bag-of-words lookup on one text field separates the classes — a second
+independent channel making default output separable, reinforcing that the defaults are not
+benchmark-grade without customization.
+
 ## Fairness (mutatis-mutandis) — this validated the TOOL, not our detector
 gen-fraud-graph ships no protected attribute, so we synthesized one (seeded, Bernoulli 0.5,
 **independent of features and label**). We then ran single-attribute situation testing (k = 20)
