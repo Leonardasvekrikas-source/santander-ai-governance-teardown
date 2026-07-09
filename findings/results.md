@@ -68,6 +68,17 @@ amount tell removed, a bag-of-words lookup on one text field separates the class
 independent channel making default output separable, reinforcing that the defaults are not
 benchmark-grade without customization.
 
+### Ring closure — the relational structure is real (re-verified 2026-07-09)
+Checked on the pipeline's seed-42 raw output (`data/raw/fraud/`): for each of the 10 declared
+rings in `fraud_cases.csv`, every consecutive pair of `involved_accounts` — including
+last→first — exists as an edge in `transactions_fraud.csv`. Result: **10/10 rings CLOSED**;
+depths match the account lists; **48 fraud edges = sum of ring depths** (no stray fraud edges
+outside rings); **0 accounts reused across rings**. This backs the "independently verified
+that every declared ring closes" claim in `notes/gen-fraud-graph.md` and the trivial-label
+issue draft — the original teardown check (run on a scale-0.0001 dataset) was never logged;
+this re-derivation is the citable evidence. The graph structure is genuinely there; the
+finding remains that the amount/description defaults make it unnecessary for detection.
+
 ## Fairness (mutatis-mutandis) — this validated the TOOL, not our detector
 gen-fraud-graph ships no protected attribute, so we synthesized one (seeded, Bernoulli 0.5,
 **independent of features and label**). We then ran single-attribute situation testing (k = 20)

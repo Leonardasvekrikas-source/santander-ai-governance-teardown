@@ -45,7 +45,9 @@ Notes (own venv, uv, Python 3.12):
 - `python -m gen_fraud_graph.verify` — "All fraud patterns verified successfully."
 - **Independently verified** (not trusting their verify): all 10 cycles close (last→first
   edge present), embeddings are 768-dim on both normal and fraud edges, and **0 accounts
-  are reused across rings** — the disjoint-ring bugfix (#14) genuinely holds.
+  are reused across rings** — the disjoint-ring bugfix (#14) genuinely holds. (This session's
+  check was not logged; re-verified 2026-07-09 on the pipeline's seed-42 output with the same
+  result — 10/10 closed, 0 reused — recorded in `findings/results.md`, "Ring closure".)
 
 ## Solid or half-baked?
 **Solid, and genuinely hand-engineered — not an autoresearch dump.** Evidence:

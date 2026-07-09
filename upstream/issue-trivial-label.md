@@ -7,7 +7,9 @@
 The fraud injection is genuinely relational: cyclic money-laundering rings with configurable
 depth (4–7 hops), as the README describes
 (https://github.com/SantanderAI/gen-fraud-graph, accessed 2026-07-09), and the cycles are
-real — we independently verified that every declared ring closes with actual edges. This is
+real — we independently verified that every declared ring closes with actual edges (10/10
+closed on seed-42 output, 0 accounts reused across rings:
+[`findings/results.md`](../findings/results.md), "Ring closure"). This is
 exactly the kind of structure a graph-based fraud benchmark needs. The issue below is not
 that the structure is fake; it is that a default makes it unnecessary.
 
