@@ -98,6 +98,10 @@ make pipeline  # run the one slice end to end
 `git submodule update --init --recursive` after a plain clone) — the integrated repos are git
 submodules under `vendor/` and otherwise arrive empty.
 
+**No `make` (e.g. plain Windows)?** The targets are thin wrappers — `uv sync` (= `make init`)
+and `uv run python -m pipeline.run` (= `make pipeline`); the rest are one-line bash scripts
+under `scripts/` (see the `Makefile`). Friction logged in `findings/what-broke.md`.
+
 LLM backend (step 5 only): set `LLM_API_KEY` (hosted) or `LLM_BASE_URL` (local Ollama, e.g.
 `http://localhost:11434/v1`) + `LLM_MODEL` in `.env`. Real backend only — step 5 fails loudly
 without one; steps 1–4 run regardless. See `pipeline/config.py`.

@@ -92,7 +92,9 @@ ambiguous, near-threshold cases where the correct decision is non-obvious; this 
 so gate quality is **untested**. What we can say: it is not a no-op pass-through.
 
 ## Report (llm_bridge) — the LLM behaved on one case; NOT a guardrail test
-Local `gpt-oss:20b` drafted a governed report for the declined case `acc_13` (656 tokens). It
+Local `gpt-oss:20b` drafted a governed report for the declined case `acc_13` (656 tokens —
+single-run, illustrative: LLM generation is nondeterministic, so the token count and exact
+wording differ every run; the case facts do not). It
 reproduced the provided facts correctly (decision, gate K0_12, risk 0.997, fairness 1/1002) with
 no invented names/amounts/laws; it added minor ungrounded procedural boilerplate ("customer is
 notified", "logged"). The verbatim facts are appended to every report so drift is auditable.

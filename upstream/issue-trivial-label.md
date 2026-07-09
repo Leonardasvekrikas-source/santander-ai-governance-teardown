@@ -17,6 +17,11 @@ realism gap, not a crash.
   `max_out_amount` = 499.99; min fraud = 9999.0 — the classes never overlap.
   Written up at [`findings/results.md` L19–L22](../findings/results.md); re-derived fresh on
   2026-07-09 with the same result (`rows=2000 mismatches=0`).
+- **Size of the class gap** (re-derived on the seed-42 data, same check): the largest
+  *legitimate* `max_out_amount` is **499.99** and the smallest fraud value is **9999.0** — a
+  **~20× separation with no near-threshold region at all**. There are no hard cases: every
+  fraud account sits exactly at the hardcoded default, so the decision boundary can be drawn
+  anywhere in (500, 9999) with zero error.
 - **Consequence for benchmarks:** the one-line threshold scores F1/AUC/MCC = 1.000; a LightGBM
   model can only tie it ([`findings/results.md` L12–L35](../findings/results.md)).
 - **The bundled `risk_score` carries no detectable signal:** AUC 0.438 full-set / 0.473
