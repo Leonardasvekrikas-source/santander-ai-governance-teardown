@@ -25,6 +25,18 @@ do not even share a dependency set. Nobody claims they compose (we checked the R
 was our word) — but publishing a *governance* portfolio and leaving integration entirely to the
 reader is itself the finding.
 
+The reception makes the contrast two-sided: Santander's own repos never claim composition (our
+grep stands), yet third-party coverage described the release as a "Hardened AI Production
+Stack" ([opensourceforu.com](https://opensourceforu.com/2026/06/santander-open-sources-ai-production-stack-on-github/),
+accessed 2026-07-09) of 11 production-grade projects
+([fintech.garden](https://fintech.garden/news/2026-07-07-banco-santander-opens-up-its-ai-lab-to-the-world-with-11-production-grade-github/),
+accessed 2026-07-09). One commentary piece goes further, calling `mech-gov-framework`,
+`autoguardrails` and `mutatis-mutandis` together an "end-to-end governance stack" and
+recommending the first for production architecture from the first live API call
+([interestingengineering.substack.com](https://interestingengineering.substack.com/p/banco-santanders-open-stack),
+accessed 2026-07-09) — written from the documentation, not from running the tools together. To
+our knowledge, this teardown is the first attempt to actually do that.
+
 Two supporting results from the slice, both sober:
 - **The most-starred repo ships trivially-separable synthetic fraud.** In `gen-fraud-graph`,
   the fraud label is *exactly* `max_out_amount >= 500` (0 mismatches in 2,000 accounts) because
