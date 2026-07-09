@@ -34,6 +34,10 @@ That is why accounts and normal transactions *are* deterministic. But:
 - the `fake` embedding provider calls `np.random.rand` unseeded
   (`src/gen_fraud_graph/embeddings.py:80`);
 - `src/gen_fraud_graph/config.py` contains no seed field at all (grep for `seed`: zero hits).
+- The gap exists at the **documented interface**, not just in code: the README's CLI reference
+  documents `--scale`, `--provider`, `--workers`, `--format`, `--skip-accounts` and `--output`
+  — and no seed flag anywhere
+  (https://github.com/SantanderAI/gen-fraud-graph, accessed 2026-07-09).
 
 So the two stages that determine *which accounts are fraudulent* and *what their embeddings
 look like* are exactly the unseeded ones.
