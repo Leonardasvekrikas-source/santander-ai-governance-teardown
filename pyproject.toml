@@ -1,7 +1,7 @@
 [project]
 name = "santander-ai-governance-teardown"
 version = "0.1.0"
-description = "A critical teardown of Santander's open-source AI-governance stack, plus one end-to-end fraud-decision pipeline slice."
+description = "A critical teardown of Santander's open-source AI-governance tooling, plus one end-to-end fraud-decision pipeline slice."
 requires-python = ">=3.11"
 dependencies = [
     "lightgbm>=4.0",

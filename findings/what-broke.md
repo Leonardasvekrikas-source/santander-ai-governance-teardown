@@ -226,3 +226,5 @@ _(entries below)_
   README/results refute ("a drawer of tools, not a stack"; "stack" was our word, not theirs).
 - **Worked around by:** flagged only; left unedited because it is outside the authorized edit
   list for this pass. One-word fix ("stack" → "tooling"/"repos") awaiting review.
+- **Resolved 2026-07-09:** review authorized the one-word fix — pyproject.toml:4 now says
+  "AI-governance tooling"; nothing else in the file changed.
