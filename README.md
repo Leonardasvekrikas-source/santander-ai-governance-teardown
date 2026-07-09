@@ -121,7 +121,9 @@ without one; steps 1–4 run regardless. See `pipeline/config.py`.
 ## Scope & honesty
 - **Examined in depth:** the four pipeline repos above. **Not yet examined:** the other ~8
   (studied-only clones under `vendor/_readonly/`). The structural finding stands on the four
-  most integration-relevant tools; it is a demonstrated pattern, not a proof about all twelve.
+  most integration-relevant tools; it is a demonstrated pattern, not a proof about the full
+  set — about a dozen repos (11 at the 25 June 2026 launch per press coverage, linked in the
+  TL;DR above; the org has grown since).
 - **Single seed (42), single run, one small synthetic dataset.** Multi-seed variance and a
   second dataset are a deliberate later layer, not v1.
 - **Vendored code is unmodified.** Where a tool needed help to run (e.g. gen-fraud-graph's
