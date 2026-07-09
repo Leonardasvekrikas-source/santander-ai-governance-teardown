@@ -56,15 +56,19 @@ only that no graph method can be *required* for a label already perfectly recove
 without one.)
 
 ## Proposed fix — two options
-1. **Decorrelate amounts from ring membership.** Draw ring-transaction amounts from a
+1. **Decorrelate both channels from ring membership.** Draw ring-transaction amounts from a
    distribution that overlaps normal transactions (or expose the ranges — see
-   [`issue-hardcoded-difficulty.md`](./issue-hardcoded-difficulty.md)), so that detecting the
-   rings **requires** the relational structure the generator already builds. This is the fix
-   that makes the GNN/AML benchmarking use case real, and the ring construction needed for it
-   already exists.
+   [`issue-hardcoded-difficulty.md`](./issue-hardcoded-difficulty.md)), **and** source
+   ring-edge descriptions from the same (or an overlapping) vocabulary as normal edges, so
+   that detecting the rings **requires** the graph structure rather than reading either
+   feature. This is the fix that makes the GNN/AML benchmarking use case real, and the ring
+   construction needed for it already exists. One implication we note but did not measure:
+   since the generator offers optional embedding vectors over the description text, disjoint
+   description vocabularies would propagate the leak into exactly the vector features a GNN
+   benchmark would consume.
 2. **Minimally: document the default.** State in the README that default output is
-   deliberately separable (a smoke-test / plumbing dataset) and not benchmark-grade without
-   customization. Zero code change; honest expectations.
+   deliberately separable across both the amount and description channels and is not
+   benchmark-grade without customization. Zero code change; honest expectations.
 
 We recognize a bank may deliberately avoid publishing realistic fraud typologies and amount
 distributions for abuse-prevention reasons — if that is the constraint here, option 2 is the
