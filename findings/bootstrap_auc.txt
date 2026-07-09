@@ -1,0 +1,6 @@
+dataset            : dataset.csv (n=2000, positives=48)
+point estimate     : full-set AUC(risk_score) = 0.4379
+bootstrap          : B=10000, seed=42, percentile method
+95% CI             : [0.3542, 0.5242]
+skipped resamples  : 0 (degenerate: single-class, AUC undefined)
+valid resamples    : 10000
