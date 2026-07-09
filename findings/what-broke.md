@@ -196,3 +196,33 @@ _(entries below)_
 - **Bug, design gap, or half-baked/autoresearch smell?** Neither — expected LLM behaviour;
   logged for honesty. This is exactly the kind of thing `autoguardrails` (studied-only) claims
   to police; out of scope for this slice.
+
+---
+
+## Verification pass (2026-07-09) — self-audit, same rules applied to our own work
+
+### our findings/results.md — the bootstrap CI is an asserted number with no artifact
+- **Expected:** the "95% bootstrap CI [0.355, 0.524]" (results.md, risk_score AUC) is backed
+  by a committed script or logged output somewhere in the repo.
+- **What happened:** it is not. `grep -rni bootstrap` (excluding vendor/.venv) hits only the
+  results.md sentence itself and an unrelated "bootstrap targets" heading in this file. No
+  script under `pipeline/` or `scripts/` computes a bootstrap; `pipeline/outputs/
+  detector_metrics.json` records point estimates only (risk_score AUC 0.4731, test split).
+- **Root cause (your read):** the corrections pass computed the CI in-session and wrote the
+  number into results.md without committing the computation or its output.
+- **Worked around by:** deliberately NOT recreated during verification — the missing artifact
+  is the finding; quietly regenerating it would hide that. The point estimates were re-derived
+  fresh and match: full-set AUC(risk_score) = 0.4379 (results.md says 0.438; README rounds to
+  0.44) and test-split 0.4731 (artifact: detector_metrics.json). The CI itself remains
+  unverifiable as committed.
+- **Bug, design gap, or half-baked/autoresearch smell?** Our own **rigor gap** — an asserted
+  number with no reproducible artifact, in the file whose header demands "keep it clean and
+  quantitative." Fix (pending review): commit the bootstrap script + logged output, or drop
+  the CI to a footnote marked unreproduced.
+
+### our pyproject.toml — description asserts the "stack" the thesis refutes (flagged, not fixed)
+- **What happened:** `pyproject.toml:4` describes the project as "A critical teardown of
+  Santander's open-source AI-governance **stack**…" — asserting exactly the framing the
+  README/results refute ("a drawer of tools, not a stack"; "stack" was our word, not theirs).
+- **Worked around by:** flagged only; left unedited because it is outside the authorized edit
+  list for this pass. One-word fix ("stack" → "tooling"/"repos") awaiting review.
