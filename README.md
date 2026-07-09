@@ -101,7 +101,7 @@ its size and shape are part of the finding.
 ## Run it
 ```bash
 make init      # set up tooling env (uv)
-make vendor    # add the INTEGRATED repos as submodules
+make vendor    # author-time bootstrap — skip after cloning; git clone --recursive already populates vendor/
 make readonly  # clone the STUDY-ONLY repos for the teardown
 make envs      # build ONE isolated venv per integrated repo (per-repo isolation)
 make pipeline  # run the one slice end to end

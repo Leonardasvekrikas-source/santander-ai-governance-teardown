@@ -239,3 +239,42 @@ _(entries below)_
   list for this pass. One-word fix ("stack" → "tooling"/"repos") awaiting review.
 - **Resolved 2026-07-09:** review authorized the one-word fix — pyproject.toml:4 now says
   "AI-governance tooling"; nothing else in the file changed.
+
+---
+
+## Publish pass (2026-07-09) — stranger-test findings on a fresh clone of the public repo
+
+### scripts/add_submodules.sh (`make vendor`) — not idempotent; fails on every clone
+- **Expected:** a stranger can follow the README "Run it" sequence top to bottom on a fresh
+  clone.
+- **What happened:** `make vendor` (= `bash scripts/add_submodules.sh`) fails immediately:
+  `fatal: 'vendor/gen-fraud-graph' already exists in the index`, exit 128. This happens on
+  *any* clone — `.gitmodules` already records the submodules, so `git submodule add` can never
+  succeed again; it is an author-time bootstrap command that landed in a user-facing sequence.
+- **Error / evidence:** run on a fresh `--recursive` clone of the public repo, 2026-07-09.
+- **Root cause (your read):** the Run it block was written while bootstrapping the repo and
+  never re-tested from a clone.
+- **Worked around by:** README now marks `make vendor` as author-time bootstrap — skip after
+  cloning (`git clone --recursive` already populates `vendor/`).
+- **Bug, design gap, or half-baked/autoresearch smell?** Doc gap, **ours**.
+
+### pipeline/adapters/mech_gov_gate.py — undeclared pandas dep; SHIPPED broken in the initial public push
+- **Expected:** fresh clone reaches the documented end state — steps 1–4 complete, step 5
+  fails loudly for want of an LLM backend.
+- **What happened:** step 4 crashed on the fresh clone before the gate ever ran:
+  `ModuleNotFoundError: No module named 'pandas'` inside the mech-gov-framework venv. Steps
+  1–3 reproduced the documented numbers; the run never reached step 5's designed loud failure.
+- **Error / evidence:** `mech_gov_gate.py:24` (`import pandas as pd`); mech-gov-framework
+  declares numpy/pydantic/pyyaml/scipy/scikit-learn — **no pandas**; `setup_envs.sh` installed
+  bare `-e "."`. Confirmed by running the adapter directly in the fresh venv.
+- **Root cause (your read):** OUR adapter's dependency was never declared in OUR env spec. On
+  the author's machine the mech-gov venv contained pandas 3.0.3 left over from the
+  teardown-era `.[dev,viz]` test-suite install, so every local run since then silently
+  depended on stale state. **The bug shipped in the initial public push** and was caught the
+  same day, by the stranger test on a fresh clone — not by any local run.
+- **Worked around by:** `setup_envs.sh` now installs `-e "." pandas` for mech-gov-framework,
+  with a comment saying exactly whose dependency it is.
+- **Bug, design gap, or half-baked/autoresearch smell?** **Our bug** — and an instance of this
+  repo's own thesis landing in our own glue: "it ran" is not "it works." Stale local state
+  made "it ran" true on the author's machine while "it works from a fresh clone" was false
+  the entire time.
