@@ -1,7 +1,7 @@
-# [DRAFT — not filed] gen-fraud-graph: no seed parameter — fraud rings and embeddings are non-deterministic
+# [FILED 2026-07-09 as SantanderAI/gen-fraud-graph#25 — https://github.com/SantanderAI/gen-fraud-graph/issues/25] gen-fraud-graph: no seed parameter — fraud rings and embeddings are non-deterministic
 
-> Draft issue for `SantanderAI/gen-fraud-graph`. Not filed. Evidence links point into the
-> teardown repo that produced them; swap for permalinks when filing.
+> Filed — see header. Evidence links below point into this repo; the filed version uses
+> SHA-pinned permalinks.
 
 ## Summary
 `Config` exposes no seed parameter, and two of the three generation stages never seed their

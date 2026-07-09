@@ -56,6 +56,8 @@ Two alternatives ruled out before making the "trivial data" charge:
   claim is therefore: **the fraud signal is a constant-amount tell, and the graph structure is
   redundant with respect to the label** — not "graphs are useless," which we did not test.
 
+Reported upstream: [SantanderAI/gen-fraud-graph#26](https://github.com/SantanderAI/gen-fraud-graph/issues/26) (config knobs).
+
 ### Description channel — a second disclosed channel, same conclusion
 gen-fraud-graph's README discloses that fraud rings carry "suspicious transaction
 descriptions" (https://github.com/SantanderAI/gen-fraud-graph, accessed 2026-07-09), so this
@@ -67,6 +69,7 @@ hardcoded vocabularies (`NORMAL_DESCRIPTIONS`, `generator.py:25`, sampled at `:1
 amount tell removed, a bag-of-words lookup on one text field separates the classes — a second
 independent channel making default output separable, reinforcing that the defaults are not
 benchmark-grade without customization.
+Reported upstream: [SantanderAI/gen-fraud-graph#27](https://github.com/SantanderAI/gen-fraud-graph/issues/27) (separability, both channels).
 
 ### Ring closure — the relational structure is real (re-verified 2026-07-09)
 Checked on the pipeline's seed-42 raw output (`data/raw/fraud/`): for each of the 10 declared
@@ -145,6 +148,7 @@ shipped a data generator with **no seed parameter.** Governance means auditabili
 reproducibility; we had to seed the global RNG from *outside* the tool
 (`pipeline/adapters/gen_fraud_graph_run.py`) to get byte-identical output (verified). The suite
 fails its own premise.
+Reported upstream: [SantanderAI/gen-fraud-graph#25](https://github.com/SantanderAI/gen-fraud-graph/issues/25) (seed parameter).
 
 ## Reproducibility note
 Single seed (42) for v1. Our adapter-level seeding makes `data/dataset.csv` byte-identical

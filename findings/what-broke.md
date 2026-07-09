@@ -55,6 +55,7 @@ _(entries below)_
 - **Bug, design gap, or half-baked/autoresearch smell?** **Design gap**, not a smell — the code
   is otherwise well-tested and hand-written. But it means the tool as-shipped does not meet a
   "fixed seed → reproducible dataset" bar for the fraud labels.
+- **Reported upstream:** [SantanderAI/gen-fraud-graph#25](https://github.com/SantanderAI/gen-fraud-graph/issues/25).
 
 ### gen-fraud-graph — data realism: injected fraud is perfectly separable (caveat, not a crash)
 - **Expected:** a dataset usable for "benchmarking graph-based fraud detection models" (README)
@@ -75,6 +76,7 @@ _(entries below)_
   genuinely relational (4–7 hops, verified real), but the hardcoded constant amount makes that
   structure unnecessary for detection, defeating the README's own GNN/AML-benchmarking use
   case. Critique unchanged; wording now exact.
+- **Reported upstream:** [SantanderAI/gen-fraud-graph#26](https://github.com/SantanderAI/gen-fraud-graph/issues/26) (no difficulty knob) and [#27](https://github.com/SantanderAI/gen-fraud-graph/issues/27) (separability).
 
 ### mutatis-mutandis — `run_mul` (multidimensional discrimination testing) crashes
 - **Expected:** `run_mul(...)` audits several sensitive attributes at once — the paper's

@@ -68,6 +68,10 @@ three are agent scaffolding, barely governance).
 | | `llm_bridge` | **solid** — the cleanest of the four; zero-deps core CI-enforced and verified, does exactly what it claims |
 | | `linear-adapter-trainer`, `genetic-algorithm`, `ralph`, `ralph-vault-skill` | _outside v1 scope (agent scaffolding)_ |
 
+Reported upstream (gen-fraud-graph): [#25](https://github.com/SantanderAI/gen-fraud-graph/issues/25) (seed),
+[#26](https://github.com/SantanderAI/gen-fraud-graph/issues/26) (config),
+[#27](https://github.com/SantanderAI/gen-fraud-graph/issues/27) (separability).
+
 Per-tool teardowns: [`notes/`](./notes).
 
 ## The pipeline slice

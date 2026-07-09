@@ -1,7 +1,7 @@
-# [DRAFT — not filed] gen-fraud-graph: hardcoded ring amounts make the injected graph structure unnecessary for detection — label collapses to a one-feature threshold
+# [FILED 2026-07-09 as SantanderAI/gen-fraud-graph#27 — https://github.com/SantanderAI/gen-fraud-graph/issues/27] gen-fraud-graph: hardcoded ring amounts make the injected graph structure unnecessary for detection — label collapses to a one-feature threshold
 
-> Draft issue for `SantanderAI/gen-fraud-graph`. Not filed. Evidence links point into the
-> teardown repo that produced them; swap for permalinks when filing.
+> Filed — see header. Evidence links below point into this repo; the filed version uses
+> SHA-pinned permalinks and cites the companion issue by number (#26).
 
 ## What the generator gets right
 The fraud injection is genuinely relational: cyclic money-laundering rings with configurable

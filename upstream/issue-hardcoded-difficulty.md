@@ -1,7 +1,7 @@
-# [DRAFT — not filed] gen-fraud-graph: fraud amount is a hardcoded 9999 sentinel — no knob controls difficulty/overlap/noise
+# [FILED 2026-07-09 as SantanderAI/gen-fraud-graph#26 — https://github.com/SantanderAI/gen-fraud-graph/issues/26] gen-fraud-graph: fraud amount is a hardcoded 9999 sentinel — no knob controls difficulty/overlap/noise
 
-> Draft issue for `SantanderAI/gen-fraud-graph`. Not filed. Evidence links point into the
-> teardown repo that produced them; swap for permalinks when filing.
+> Filed — see header. Evidence links below point into this repo; the filed version uses
+> SHA-pinned permalinks.
 
 ## Summary
 Every fraud transaction is generated with `amount = 9999.00`, a hardcoded dataclass default,
