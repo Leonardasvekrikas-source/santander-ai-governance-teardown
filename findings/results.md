@@ -21,9 +21,13 @@ Dumb baselines, measured on a held-out 30% test split (600 accounts) BEFORE any 
    recoverable from a single feature (fraud ring edges are injected at a constant 9,999; normal
    edges are ≤ 500, so the two never overlap). AUC of `max_out_amount` = 1.000.
 2. **The generator's bundled `risk_score` carries no detectable signal.** AUC = 0.438 on the
-   full set (0.473 on the test split), **95% bootstrap CI [0.355, 0.524] — straddles 0.5**. At
-   n = 48 positives this is indistinguishable from a coin flip. (Not "worse than random": the CI
-   includes 0.5, so we cannot claim an inverted signal — only the absence of one.)
+   full set (0.473 on the test split), **95% bootstrap CI [0.354, 0.524] — straddles 0.5**
+   (B = 10,000, seed 42; script: `scripts/bootstrap_auc.py`, logged artifact:
+   `findings/bootstrap_auc.txt`). At n = 48 positives this is indistinguishable from a coin
+   flip. (Not "worse than random": the CI includes 0.5, so we cannot claim an inverted signal —
+   only the absence of one.) An earlier asserted CI of [0.355, 0.524] could not be reproduced —
+   no script or output had been committed; superseded by the committed artifact
+   (`scripts/bootstrap_auc.py`), which differs only in the 3rd decimal of the lower bound.
 
 ## Detector
 Small LightGBM (50 trees), same test split.

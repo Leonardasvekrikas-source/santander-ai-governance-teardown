@@ -219,6 +219,12 @@ _(entries below)_
   number with no reproducible artifact, in the file whose header demands "keep it clean and
   quantitative." Fix (pending review): commit the bootstrap script + logged output, or drop
   the CI to a footnote marked unreproduced.
+- **Resolved 2026-07-09:** review authorized the fix — `scripts/bootstrap_auc.py` (B=10,000,
+  seed 42, percentile method, degenerate resamples skipped-and-counted) is now committed with
+  its raw output as `findings/bootstrap_auc.txt`. Fresh CI **[0.3542, 0.5242]**; the asserted
+  [0.355, 0.524] did **not** exactly reproduce (lower bound 3rd decimal) and results.md now
+  carries the artifact-backed number with a supersession note. Conclusion unchanged either
+  way: the CI straddles 0.5.
 
 ### our pyproject.toml — description asserts the "stack" the thesis refutes (flagged, not fixed)
 - **What happened:** `pyproject.toml:4` describes the project as "A critical teardown of
