@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 560" width="680" role="img" font-family="-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+  <title>The pipeline slice: five tools joined by your adapters; the fairness result has no port into the governance gate.</title>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#BA7517"/></marker></defs>
+  <rect x="60" y="40" width="300" height="52" rx="6" fill="#085041" stroke="#5DCAA5" stroke-width="1"/>
+  <text x="210" y="62" font-size="14" fill="#9FE1CB" text-anchor="middle" font-weight="500">gen-fraud-graph</text>
+  <text x="210" y="80" font-size="12" fill="#9FE1CB" text-anchor="middle">synthetic fraud data</text>
+  <rect x="60" y="130" width="300" height="52" rx="6" fill="#633806" stroke="#EF9F27" stroke-width="1"/>
+  <text x="210" y="152" font-size="14" fill="#FAC775" text-anchor="middle" font-weight="500">your detector</text>
+  <text x="210" y="170" font-size="12" fill="#FAC775" text-anchor="middle">LightGBM baseline</text>
+  <rect x="60" y="220" width="300" height="52" rx="6" fill="#085041" stroke="#5DCAA5" stroke-width="1"/>
+  <text x="210" y="242" font-size="14" fill="#9FE1CB" text-anchor="middle" font-weight="500">mutatis-mutandis</text>
+  <text x="210" y="260" font-size="12" fill="#9FE1CB" text-anchor="middle">fairness verdicts</text>
+  <rect x="60" y="310" width="300" height="52" rx="6" fill="#085041" stroke="#5DCAA5" stroke-width="1"/>
+  <text x="210" y="332" font-size="14" fill="#9FE1CB" text-anchor="middle" font-weight="500">mech-gov-framework</text>
+  <text x="210" y="350" font-size="12" fill="#9FE1CB" text-anchor="middle">hard gate — K0_12</text>
+  <rect x="60" y="400" width="300" height="52" rx="6" fill="#085041" stroke="#5DCAA5" stroke-width="1"/>
+  <text x="210" y="422" font-size="14" fill="#9FE1CB" text-anchor="middle" font-weight="500">llm_bridge</text>
+  <text x="210" y="440" font-size="12" fill="#9FE1CB" text-anchor="middle">governed report</text>
+  <line x1="210" y1="92" x2="210" y2="126" stroke="#BA7517" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="210" y1="182" x2="210" y2="216" stroke="#BA7517" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="210" y1="272" x2="210" y2="306" stroke="#BA7517" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="210" y1="362" x2="210" y2="396" stroke="#BA7517" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M 360 246 H 430 V 336 H 380" fill="none" stroke="#D85A30" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="372" y="320" width="5" height="32" rx="1" fill="#D85A30" stroke="#D85A30" stroke-width="1"/>
+  <text x="446" y="290" font-size="12" fill="#F5C4B3" text-anchor="start">the missing wire: gate exposes</text>
+  <text x="446" y="306" font-size="12" fill="#F5C4B3" text-anchor="start">no fairness input</text>
+  <line x1="60" y1="496" x2="100" y2="496" stroke="#BA7517" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="112" y="500" font-size="12" fill="#D3D1C7" text-anchor="start">data flow — through your adapters</text>
+  <line x1="60" y1="524" x2="100" y2="524" stroke="#D85A30" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="112" y="528" font-size="12" fill="#D3D1C7" text-anchor="start">fairness → gate: no port exists</text>
+</svg>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 220" width="680" role="img" font-family="-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+  <title>To scale: normal amounts occupy 10 to 500; every fraud amount sits at exactly 9,999; the space between is empty.</title>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#BA7517"/></marker></defs>
+  <line x1="40.0" y1="140" x2="646" y2="140" stroke="#888780" stroke-width="1"/>
+  <line x1="40.0" y1="140" x2="40.0" y2="146" stroke="#888780" stroke-width="1"/>
+  <text x="40.0" y="162" font-size="12" fill="#5F5E5A" text-anchor="middle">0</text>
+  <line x1="70.0" y1="140" x2="70.0" y2="146" stroke="#888780" stroke-width="1"/>
+  <text x="70.0" y="162" font-size="12" fill="#5F5E5A" text-anchor="middle">500</text>
+  <line x1="639.94" y1="140" x2="639.94" y2="146" stroke="#888780" stroke-width="1"/>
+  <text x="639.94" y="162" font-size="12" fill="#5F5E5A" text-anchor="middle">9,999</text>
+  <rect x="40.6" y="122" width="29.4" height="18" rx="2" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="1"/>
+  <text x="46" y="66" font-size="12" fill="#444441" text-anchor="start">normal traffic — 10 to 500</text>
+  <line x1="70" y1="72" x2="55.3" y2="120" stroke="#888780" stroke-width="0.8"/>
+  <rect x="636.94" y="76" width="6" height="64" rx="1" fill="#FAECE7" stroke="#993C1D" stroke-width="1"/>
+  <text x="626" y="66" font-size="12" fill="#444441" text-anchor="end">every fraud — exactly 9,999</text>
+  <line x1="76.0" y1="108" x2="631.94" y2="108" stroke="#BA7517" stroke-width="1.4" marker-end="url(#arr)" marker-start="url(#arr)"/>
+  <text x="352" y="96" font-size="12" fill="#444441" text-anchor="middle">empty — a boundary anywhere in here scores 100%</text>
+</svg>
