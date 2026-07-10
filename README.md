@@ -37,6 +37,13 @@ recommending the first for production architecture from the first live API call
 accessed 2026-07-09) — written from the documentation, not from running the tools together. To
 our knowledge, this teardown is the first attempt to actually do that.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/stack-vs-drawer-dark.svg">
+  <img alt="Left: four tools drawn flush as a stack where outputs snap into inputs. Right: the same four tools spaced apart, each in its own environment, joined only by a bar labeled your adapters." src="docs/img/stack-vs-drawer-light.svg" width="680">
+</picture>
+
+*What we expected, and what a fresh clone actually finds.*
+
 Two supporting results from the slice, both sober:
 - **The most-starred repo ships trivially-separable synthetic fraud.** In `gen-fraud-graph`,
   the fraud label is *exactly* `max_out_amount >= 500` (0 mismatches in 2,000 accounts) because
@@ -47,8 +54,16 @@ Two supporting results from the slice, both sober:
   auditability means reproducibility — yet we had to seed the global RNG from *outside* the tool
   to get byte-identical output. The suite fails its own premise.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/amount-void-dark.svg">
+  <img alt="A to-scale number line from 0 to 10,000: normal amounts form a thin band between 10 and 500, every fraud amount sits at exactly 9,999, and the space between is empty." src="docs/img/amount-void-light.svg" width="680">
+</picture>
+
+*The separability finding, to scale — any boundary in the gap scores 100%.*
+
 Full numbers and caveats: [`findings/results.md`](./findings/results.md). Every point of
-friction: [`findings/what-broke.md`](./findings/what-broke.md).
+friction: [`findings/what-broke.md`](./findings/what-broke.md). All diagrams with
+explanations: [`docs/diagrams.md`](./docs/diagrams.md).
 
 ## The governance map
 Santander published roughly one tool per governance question. Verdicts below are for the four
@@ -80,6 +95,13 @@ subprocess adapter (per-repo isolation — they were released the same day with 
 must not share an environment); data crosses the boundaries as files.
 
 `gen-fraud-graph` → detector (LightGBM) → `mutatis-mutandis` → `mech-gov-framework` → `llm_bridge`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/pipeline-missing-wire-dark.svg">
+  <img alt="The five pipeline stages joined by adapter arrows; a dashed wire from the fairness tool toward the governance gate stops at a closed port because the gate exposes no fairness input." src="docs/img/pipeline-missing-wire-light.svg" width="680">
+</picture>
+
+*The slice as wired — and the wire that cannot exist.*
 
 What each stage actually established (stated precisely — see `findings/results.md` for why the
 weaker phrasings are the honest ones):

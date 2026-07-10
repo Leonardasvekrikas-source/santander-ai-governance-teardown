@@ -280,3 +280,10 @@ _(entries below)_
   repo's own thesis landing in our own glue: "it ran" is not "it works." Stale local state
   made "it ran" true on the author's machine while "it works from a fresh clone" was false
   the entire time.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../docs/img/stale-venv-dark.svg">
+  <img alt="Side by side: on the author's machine the adapter's pandas import succeeds only because of a stale leftover install; on a fresh clone pandas is nowhere and the import breaks with ModuleNotFoundError." src="../docs/img/stale-venv-light.svg" width="680">
+</picture>
+
+*The two machines, side by side — "it ran" versus "it works".*

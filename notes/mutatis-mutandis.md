@@ -20,6 +20,13 @@ It then compares the rate of the *negative* outcome in each neighbourhood: `diff
 (`cfST`) draws the test centre from a counterfactual twin dataset (`cf_df`) instead of the
 factual data, and additionally codes per-individual "counterfactual unfairness" (0/1/2).
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../docs/img/matched-pairs-dark.svg">
+  <img alt="Two near-identical cases differing only in group receive opposite decisions and get flagged; tally bars show 1 of 1002 flagged for the known-fair oracle versus 973 of 1002 for the known-biased one." src="../docs/img/matched-pairs-light.svg" width="680">
+</picture>
+
+*Situation testing in one picture — and our two control oracles from the pipeline run.*
+
 The rest of the repo is the paper's Law School case study: an R script + Stan model to build
 the counterfactual data (`get_cf_data_law_school.R`, `law_school_train.stan`), an experiment
 driver (`run_exp_law_school.py`), a notebook for figures, and committed `results/`+`figures/`.

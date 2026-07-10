@@ -30,6 +30,13 @@ output and checks every declared cycle is backed by real edges.
 
 Scale is a single knob: `scale_factor=1.0` → ~10M accounts / ~90M tx; `0.0001` → ~1k / ~9k.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../docs/img/laundering-ring-dark.svg">
+  <img alt="A five-account laundering ring with directed edges and a thicker closing edge completing the cycle, next to ordinary two-account traffic; ring edges carry 9,999 and suspicious memos, normal edges 10 to 500 and everyday memos." src="../docs/img/laundering-ring-light.svg" width="680">
+</picture>
+
+*What the generator builds: a real cycle — every member stamped with the same amount and memo vocabulary.*
+
 ## Does it run?
 - [x] Installs cleanly in its own env
 - [x] Runs the documented example

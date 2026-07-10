@@ -29,6 +29,13 @@ Dumb baselines, measured on a held-out 30% test split (600 accounts) BEFORE any 
    no script or output had been committed; superseded by the committed artifact
    (`scripts/bootstrap_auc.py`), which differs only in the 3rd decimal of the lower bound.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../docs/img/bootstrap-ci-dark.svg">
+  <img alt="Histogram of 10,000 bootstrap resamples of the risk_score AUC, centered near 0.44, with the 95 percent interval 0.354 to 0.524 bracketed and the 0.5 coin-flip line inside it." src="../docs/img/bootstrap-ci-light.svg" width="680">
+</picture>
+
+*The CI, drawn: 0.5 sits inside the interval — no detectable signal, in either direction.*
+
 ## Detector
 Small LightGBM (50 trees), same test split.
 
