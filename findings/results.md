@@ -20,6 +20,7 @@ Dumb baselines, measured on a held-out 30% test split (600 accounts) BEFORE any 
    accounts, `is_fraud == (max_out_amount >= 500)` with **0 mismatches** — the label is exactly
    recoverable from a single feature (fraud ring edges are injected at a constant 9,999; normal
    edges are ≤ 500, so the two never overlap). AUC of `max_out_amount` = 1.000.
+   Now runnable: `scripts/verify_dataset.py`.
 2. **The generator's bundled `risk_score` carries no detectable signal.** AUC = 0.438 on the
    full set (0.473 on the test split), **95% bootstrap CI [0.354, 0.524] — straddles 0.5**
    (B = 10,000, seed 42; script: `scripts/bootstrap_auc.py`, logged artifact:
@@ -88,6 +89,7 @@ that every declared ring closes" claim in `notes/gen-fraud-graph.md` and the tri
 issue draft — the original teardown check (run on a scale-0.0001 dataset) was never logged;
 this re-derivation is the citable evidence. The graph structure is genuinely there; the
 finding remains that the amount/description defaults make it unnecessary for detection.
+Now runnable: `scripts/verify_dataset.py`.
 
 ## Fairness (mutatis-mutandis) — this validated the TOOL, not our detector
 gen-fraud-graph ships no protected attribute, so we synthesized one (seeded, Bernoulli 0.5,
