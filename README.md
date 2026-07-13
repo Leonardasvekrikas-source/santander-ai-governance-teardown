@@ -1,5 +1,7 @@
 # Santander AI Governance Teardown
 
+[![CI](https://github.com/Leonardasvekrikas-source/santander-ai-governance-teardown/actions/workflows/ci.yml/badge.svg)](https://github.com/Leonardasvekrikas-source/santander-ai-governance-teardown/actions/workflows/ci.yml)
+
 > An honest look at Banco Santander's open-source AI-governance tooling — what each tool
 > does, whether it works, and what happens when you actually try to wire a fraud decision
 > through several of them at once.
@@ -181,3 +183,7 @@ not claim authorship of it. Source: https://github.com/SantanderAI
 
 ## What this is not
 Not a platform, not a product, not a RAG bot, not an endorsement. A teardown.
+
+## About
+Leonardas Vekrikas — data scientist (fraud & financial-crime ML), Vilnius.
+[LinkedIn](https://www.linkedin.com/in/leonardas-vekrikas-j0125/)
