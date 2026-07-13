@@ -1,0 +1,52 @@
+# The stranger test as CI: fresh checkout, real env builds, real pipeline run.
+# There is deliberately NO LLM backend here — steps 1-4 must complete and step 5
+# must fail loudly with the documented RuntimeError. That loud failure IS the
+# green path (see README, Methodology: reproducible or loudly broken).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  stranger-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Tooling env
+        run: uv sync
+
+      - name: Per-repo vendored envs
+        run: bash scripts/setup_envs.sh
+
+      - name: Run the pipeline (no LLM backend — steps 1-4 pass, step 5 must fail loudly)
+        run: |
+          set +e
+          uv run python -m pipeline.run > run.log 2>&1
+          code=$?
+          set -e
+          tail -40 run.log
+          if [ "$code" -eq 0 ]; then
+            echo "ASSERT FAILED: pipeline exited 0 but no LLM backend exists — step 5 should have failed loudly."
+            exit 1
+          fi
+          grep -q "\[step4\] governed decisions" run.log || {
+            echo "ASSERT FAILED: step 4 did not complete (no '[step4] governed decisions' in log)."; exit 1; }
+          grep -q "No LLM backend configured" run.log || {
+            echo "ASSERT FAILED: expected the documented no-LLM-backend RuntimeError in the log."; exit 1; }
+          echo "OK: steps 1-4 completed and step 5 failed loudly, as documented."
+
+      - name: Dataset checks (label recovery, ring closure, invariants)
+        run: uv run python scripts/verify_dataset.py
+
+      - name: Bootstrap CI artifact reproduces (completion only, no cross-platform bounds)
+        run: uv run python scripts/bootstrap_auc.py
